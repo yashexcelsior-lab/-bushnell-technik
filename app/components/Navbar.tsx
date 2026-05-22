@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -24,16 +23,19 @@ export default function Navbar() {
       >
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/">
-            <div style={{ background: "white", display: "inline-block", padding: "2px" }}>
-              <Image
-                src="/BUSHNELL-LOGO.png"
-                alt="Bushnell Technik LLP"
-                width={150}
-                height={55}
-                style={{ objectFit: "contain", display: "block" }}
-                priority
-              />
+          <Link href="/" className="flex items-center gap-2">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="12" r="8" fill="#8BC34A" />
+              <rect x="14" y="12" width="4" height="12" fill="#1B5E20" />
+              <rect x="8" y="22" width="16" height="3" rx="1.5" fill="#1B5E20" />
+            </svg>
+            <div className="flex flex-col leading-tight">
+              <span className="text-lg font-bold text-primary tracking-tight">
+                Bushnell Technik
+              </span>
+              <span className="text-xs text-gray-500 tracking-widest uppercase">
+                LLP
+              </span>
             </div>
           </Link>
 
