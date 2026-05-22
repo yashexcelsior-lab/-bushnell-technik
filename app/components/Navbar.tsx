@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -24,9 +25,14 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center">
-            <span className="text-xl font-bold" style={{ color: "#1B5E20" }}>
-              Bushnell Technik LLP
-            </span>
+            <Image
+              src="/BUSHNELL-LOGO.png"
+              alt="Bushnell Technik LLP"
+              width={150}
+              height={55}
+              style={{ objectFit: "contain", mixBlendMode: "multiply" }}
+              priority
+            />
           </Link>
 
           {/* Desktop nav */}
