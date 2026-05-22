@@ -24,15 +24,17 @@ export default function Navbar() {
       >
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/BUSHNELL-LOGO.png"
-              alt="Bushnell Technik LLP"
-              width={150}
-              height={55}
-              style={{ objectFit: "contain", mixBlendMode: "multiply" }}
-              priority
-            />
+          <Link href="/">
+            <div style={{ background: "white", display: "inline-block", padding: "2px" }}>
+              <Image
+                src="/BUSHNELL-LOGO.png"
+                alt="Bushnell Technik LLP"
+                width={150}
+                height={55}
+                style={{ objectFit: "contain", display: "block" }}
+                priority
+              />
+            </div>
           </Link>
 
           {/* Desktop nav */}
