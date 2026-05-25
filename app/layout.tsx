@@ -14,6 +14,11 @@ export const metadata: Metadata = {
     "Bushnell Technik LLP is a UPNEDA & PM Surya Ghar registered Solar EPC company offering end-to-end residential, commercial, and ground-mounted solar installations across Uttar Pradesh.",
   keywords:
     "solar EPC company Uttar Pradesh, solar installation Agra, solar installation Aligarh, UPNEDA registered solar, PM Surya Ghar subsidy, rooftop solar UP, Bushnell Technik",
+  icons: {
+    icon: "/bushnell-logo-clean.png",
+    shortcut: "/bushnell-logo-clean.png",
+    apple: "/bushnell-logo-clean.png",
+  },
 };
 
 export default function RootLayout({
