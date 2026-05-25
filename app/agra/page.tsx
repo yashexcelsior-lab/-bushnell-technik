@@ -63,7 +63,7 @@ export default function AgraPage() {
   return (
     <div className="pb-16 md:pb-0">
       {/* Logo-only top bar */}
-      <header className="sticky top-0 z-50 bg-white py-4 px-6 border-b border-gray-100 shadow-sm">
+      <header className="sticky top-0 z-50 bg-white py-4 px-6 border-b border-gray-100 shadow-sm flex items-center justify-between">
         <Image
           src="/bushnell-logo-clean.png"
           alt="Bushnell Technik LLP"
@@ -71,6 +71,22 @@ export default function AgraPage() {
           height={50}
           className="object-contain"
         />
+        <div className="flex items-center gap-3">
+          <a
+            href="#lead-form"
+            className="hidden sm:block bg-[#1B5E20] text-white font-semibold px-4 py-2 rounded-lg text-sm hover:bg-green-900 transition"
+          >
+            Get Free Site Visit
+          </a>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#25D366] text-white font-semibold px-4 py-2 rounded-lg text-sm hover:bg-green-500 transition"
+          >
+            💬 WhatsApp
+          </a>
+        </div>
       </header>
 
       {/* ── SECTION 2: Hero ── */}
