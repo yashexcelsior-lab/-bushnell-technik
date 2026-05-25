@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import LeadForm from "../components/LeadForm";
+import LeadForm from "../../components/LeadForm";
 
 export const metadata: Metadata = {
   title: "Contact Us | Get Free Solar Quote | Bushnell Technik LLP",

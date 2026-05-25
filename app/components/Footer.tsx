@@ -5,6 +5,7 @@ const quickLinks = [
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact" },
+  { href: "/agra", label: "Agra Solar" },
 ];
 
 const services = [
@@ -112,6 +113,12 @@ export default function Footer() {
                 <p>B-1006 Titanium City Center,</p>
                 <p>Near Sachin Tower, 100ft Road,</p>
                 <p>Satellite, Ahmedabad, Gujarat 380015</p>
+              </div>
+              <div>
+                <p className="font-medium text-white mb-0.5">Branch Office</p>
+                <p>1/37A Madhu Nagar,</p>
+                <p>Gwalior Road,</p>
+                <p>Agra 282001</p>
               </div>
               <div className="space-y-1">
                 <p>

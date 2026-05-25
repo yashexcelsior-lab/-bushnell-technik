@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import LeadForm from "./components/LeadForm";
-import FAQAccordion from "./components/FAQAccordion";
+import LeadForm from "../components/LeadForm";
+import FAQAccordion from "../components/FAQAccordion";
 
 export const metadata: Metadata = {
   title: "Solar EPC Company in UP | Bushnell Technik LLP",
