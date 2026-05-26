@@ -124,13 +124,20 @@ function SelectInput({
   );
 }
 
+const WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbypt8f8knQka9TzDpBiccymO3v_NWOjSYmVnLRtnkcxjsqevtXnrjvDQpEtXDnm_vxX/exec";
+
 const tabs: { id: Tab; label: string }[] = [
   { id: "residential", label: "Residential" },
   { id: "commercial", label: "Commercial & Industrial" },
   { id: "ground", label: "Ground Mounted" },
 ];
 
-export default function LeadForm() {
+interface LeadFormProps {
+  source?: string;
+}
+
+export default function LeadForm({ source = "home-page" }: LeadFormProps) {
   const [activeTab, setActiveTab] = useState<Tab>("residential");
   const [submitted, setSubmitted] = useState(false);
 
@@ -155,7 +162,7 @@ export default function LeadForm() {
     state: "",
   });
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const data =
       activeTab === "residential"
@@ -163,7 +170,20 @@ export default function LeadForm() {
         : activeTab === "commercial"
           ? { type: "Commercial & Industrial", ...commercial }
           : { type: "Ground Mounted", ...ground };
-    console.log("Lead form submission:", data);
+
+    try {
+      await fetch(WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...data,
+          source: source,
+        }),
+      });
+    } catch (err) {
+      console.error("Submission error:", err);
+    }
     setSubmitted(true);
   }
 
