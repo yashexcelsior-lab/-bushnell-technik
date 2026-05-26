@@ -1,8 +1,10 @@
 "use client";
 
+import React from "react";
 import Image from "next/image";
 import LeadForm from "../components/LeadForm";
 import Footer from "../components/Footer";
+import { MessageCircle, ChevronRight, ShieldCheck, Sun, Zap, IndianRupee } from "lucide-react";
 
 const WHATSAPP_URL =
   "https://wa.me/919274550476?text=Hi%2C%20I%20want%20to%20know%20more%20about%20rooftop%20solar%20for%20my%20home.";
@@ -84,7 +86,7 @@ export default function AgraPage() {
             rel="noopener noreferrer"
             className="bg-[#25D366] text-white font-semibold px-4 py-2 rounded-lg text-sm hover:bg-green-500 transition"
           >
-            💬 WhatsApp
+            <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="inline mr-2" />WhatsApp
           </a>
         </div>
       </header>
@@ -121,45 +123,29 @@ export default function AgraPage() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-2 border-white text-white px-8 py-4 rounded-lg text-lg hover:bg-white/10 transition-colors"
+              className="bg-[#25D366] text-white border-0 px-8 py-4 rounded-lg text-lg hover:bg-green-500 transition-colors"
             >
-              💬 WhatsApp Now
+              <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="inline mr-2 invert" />WhatsApp Now
             </a>
           </div>
         </div>
       </section>
 
       {/* ── SECTION 3: Trust Bar ── */}
-      <section className="bg-white py-8 border-b">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto px-6">
+      <section className="bg-white py-10 border-b border-gray-100">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto px-6 text-center">
           {[
-            { label: "UPNEDA Registered EPC", sub: "Uttar Pradesh certified" },
-            { label: "PM Surya Ghar Empanelled", sub: "Central govt. partner" },
-            { label: "800 kW+ Residential Projects", sub: "GPS-verified installs" },
-            { label: "Upto ₹1,08,000 Subsidy", sub: "For eligible homes" },
-          ].map((item) => (
-            <div key={item.label} className="flex items-start gap-3">
-              <span className="flex-shrink-0 w-7 h-7 rounded-full bg-green-100 flex items-center justify-center mt-0.5">
-                <svg
-                  className="w-4 h-4 text-green-700"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2.5}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-              </span>
-              <div>
-                <p className="font-bold text-gray-900 text-sm leading-snug">
-                  {item.label}
-                </p>
-                <p className="text-gray-500 text-xs mt-0.5">{item.sub}</p>
+            { Icon: ShieldCheck, label: "UPNEDA Registered EPC", sub: "Uttar Pradesh certified" },
+            { Icon: Sun, label: "PM Surya Ghar Empanelled", sub: "Central govt. partner" },
+            { Icon: Zap, label: "800 kW+ Residential Projects", sub: "GPS-verified installs" },
+            { Icon: IndianRupee, label: "Upto ₹1,08,000 Subsidy", sub: "For eligible homes" },
+          ].map(({ Icon, label, sub }) => (
+            <div key={label}>
+              <div className="w-12 h-12 rounded-full bg-[#dcfce7] flex items-center justify-center mb-3 mx-auto">
+                <Icon className="w-6 h-6 text-[#1B5E20]" />
               </div>
+              <p className="font-bold text-gray-900 text-sm mt-2">{label}</p>
+              <p className="text-gray-500 text-xs mt-0.5">{sub}</p>
             </div>
           ))}
         </div>
@@ -217,17 +203,26 @@ export default function AgraPage() {
         <h2 className="text-3xl font-bold text-center text-gray-900">
           Simple 4 Step Process
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-5xl mx-auto mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-7 gap-4 max-w-5xl mx-auto mt-12 items-start">
           {steps.map((step, i) => (
-            <div key={step.title} className="text-center">
-              <div className="w-12 h-12 rounded-full bg-[#1B5E20] text-white flex items-center justify-center font-bold text-xl mx-auto mb-4">
-                {i + 1}
+            <React.Fragment key={step.title}>
+              <div className="text-center col-span-1">
+                <a href="#lead-form">
+                  <div className="w-12 h-12 rounded-full bg-[#1B5E20] text-white flex items-center justify-center font-bold text-xl mx-auto mb-4 hover:bg-green-900 transition-colors">
+                    {i + 1}
+                  </div>
+                </a>
+                <h3 className="font-bold text-gray-900 mb-2">{step.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  {step.description}
+                </p>
               </div>
-              <h3 className="font-bold text-gray-900 mb-2">{step.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                {step.description}
-              </p>
-            </div>
+              {i < steps.length - 1 && (
+                <div className="hidden md:flex items-center justify-center text-[#1B5E20] col-span-1 pt-2">
+                  <ChevronRight className="w-8 h-8" />
+                </div>
+              )}
+            </React.Fragment>
           ))}
         </div>
       </section>
@@ -266,7 +261,7 @@ export default function AgraPage() {
       {/* ── SECTION 8: Testimonials ── */}
       <section className="bg-white py-16 px-6">
         <h2 className="text-3xl font-bold text-center text-gray-900">
-          What Agra Families Are Saying
+          Customer Testimonials
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mt-10">
           {testimonials.map((t) => (
@@ -365,7 +360,7 @@ export default function AgraPage() {
             rel="noopener noreferrer"
             className="bg-[#8BC34A] text-gray-900 font-bold px-10 py-4 rounded-lg text-lg hover:bg-lime-500 transition-colors"
           >
-            💬 WhatsApp Us Now
+            <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="inline mr-2" />WhatsApp Us Now
           </a>
         </div>
       </section>

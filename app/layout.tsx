@@ -14,6 +14,11 @@ export const metadata: Metadata = {
     "Bushnell Technik LLP is a UPNEDA & PM Surya Ghar registered Solar EPC company offering end-to-end residential, commercial, and ground-mounted solar installations across Uttar Pradesh.",
   keywords:
     "solar EPC company Uttar Pradesh, solar installation Agra, solar installation Aligarh, UPNEDA registered solar, PM Surya Ghar subsidy, rooftop solar UP, Bushnell Technik",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
@@ -23,7 +28,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="font-sans antialiased flex flex-col min-h-screen">
+      <body suppressHydrationWarning className="font-sans antialiased flex flex-col min-h-screen">
         {children}
       </body>
     </html>
