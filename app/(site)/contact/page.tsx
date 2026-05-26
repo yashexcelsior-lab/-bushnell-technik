@@ -60,7 +60,7 @@ export default function ContactPage() {
               <p className="text-white/60 text-sm mb-6">
                 We respond within 24 hours. No spam, ever.
               </p>
-              <LeadForm />
+              <LeadForm source="contact-page" />
             </div>
 
             {/* Office Cards */}
