@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import LeadForm from "../components/LeadForm";
 import Footer from "../components/Footer";
-import { MessageCircle, ChevronRight, ShieldCheck, Sun, Zap, IndianRupee } from "lucide-react";
+import { MessageCircle, ChevronRight, ShieldCheck, Sun, Zap, IndianRupee, MapPin, Clock } from "lucide-react";
 
 const WHATSAPP_URL =
   "https://wa.me/919274550476?text=Hi%2C%20I%20want%20to%20know%20more%20about%20rooftop%20solar%20for%20my%20home.";
@@ -320,20 +320,16 @@ export default function AgraPage() {
             className="rounded-2xl shadow-xl w-full h-auto"
           />
         </div>
-        <div className="flex flex-col md:flex-row justify-center gap-8 mt-10 text-white text-center">
+        <div className="flex flex-col md:flex-row justify-center gap-12 mt-10 text-white text-center">
           <div>
-            <p className="font-semibold">📍 Agra Office</p>
+            <p className="font-semibold"><MapPin className="w-5 h-5 text-white inline mr-2" />Agra Office</p>
             <p className="text-white/75 text-sm mt-1">
               1/37A Madhu Nagar, Gwalior Road
             </p>
           </div>
           <div>
-            <p className="font-semibold">📞 Call/WhatsApp</p>
-            <p className="text-white/75 text-sm mt-1">+91 92745 50476</p>
-          </div>
-          <div>
-            <p className="font-semibold">🕐 Available</p>
-            <p className="text-white/75 text-sm mt-1">Mon–Sat, 9AM–7PM</p>
+            <p className="font-semibold"><Clock className="w-5 h-5 text-white inline mr-2" />Available</p>
+            <p className="text-white/75 text-sm mt-1">Mon–Sun, 9AM–7PM</p>
           </div>
         </div>
       </section>
