@@ -172,14 +172,14 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
           : { type: "Ground Mounted", ...ground };
 
     try {
-      await fetch(WEBHOOK_URL, {
-        method: "POST",
+      const params = new URLSearchParams({
+        ...data,
+        source: source,
+      });
+
+      await fetch(`${WEBHOOK_URL}?${params.toString()}`, {
+        method: "GET",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...data,
-          source: source,
-        }),
       });
     } catch (err) {
       console.error("Submission error:", err);
