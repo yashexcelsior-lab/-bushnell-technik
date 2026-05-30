@@ -31,7 +31,7 @@ export default function RootLayout({
     <html lang="en" className={inter.variable}>
       <head>
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-CE5RF76L24"
+          src="https://www.googletagmanager.com/gtag/js?id=G-KZESSJK8HQ"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -39,7 +39,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-CE5RF76L24');
+            gtag('config', 'G-KZESSJK8HQ');
           `}
         </Script>
       </head>
