@@ -184,6 +184,13 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
     } catch (err) {
       console.error("Submission error:", err);
     }
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'form_submit', {
+        event_category: 'Lead',
+        event_label: source,
+        value: 1
+      });
+    }
     setSubmitted(true);
   }
 
