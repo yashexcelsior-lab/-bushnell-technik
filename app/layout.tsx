@@ -30,6 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <head>
+        <meta name="google-site-verification" content="vZCk7CJZ35HKnOXbyiWgHM317wSfGUFRAiUMWcrd-O0" />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-ZWP83CCBE2"
           strategy="afterInteractive"
