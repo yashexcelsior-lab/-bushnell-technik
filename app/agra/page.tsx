@@ -331,7 +331,7 @@ export default function AgraPage() {
           by Arun Singh Yadav, Sales Director, Bushnell Technik LLP
         </p>
         <div className="max-w-[800px] mx-auto mt-10">
-          <div className="relative aspect-video rounded-2xl shadow-xl overflow-hidden border-2 border-[#1B5E20]">
+          <div className="relative aspect-video rounded-2xl shadow-xl overflow-hidden border-2 border-[#1B5E20] bg-gray-900">
             {videoLoaded ? (
               <iframe
                 src="https://www.youtube.com/embed/i385XxYdbJs?autoplay=1"
@@ -351,7 +351,7 @@ export default function AgraPage() {
                 aria-label="Play video"
               >
                 <Image
-                  src="https://img.youtube.com/vi/i385XxYdbJs/maxresdefault.jpg"
+                  src="https://img.youtube.com/vi/i385XxYdbJs/hqdefault.jpg"
                   alt="Arun Singh Yadav — Why solar makes sense for every Indian home"
                   fill
                   style={{ objectFit: "cover" }}
