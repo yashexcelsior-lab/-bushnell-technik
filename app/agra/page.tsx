@@ -331,12 +331,12 @@ export default function AgraPage() {
           by Arun Singh Yadav, Sales Director, Bushnell Technik LLP
         </p>
         <div className="max-w-[800px] mx-auto mt-10">
-          <div className="relative aspect-video rounded-2xl shadow-xl overflow-hidden border-2 border-[#1B5E20] bg-gray-900">
+          <div className="aspect-video rounded-2xl shadow-xl overflow-hidden">
             {videoLoaded ? (
               <iframe
                 src="https://www.youtube.com/embed/i385XxYdbJs?autoplay=1"
                 title="Arun Singh Yadav — Why solar makes sense for every Indian home"
-                className="absolute inset-0 w-full h-full"
+                className="w-full h-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
@@ -347,22 +347,15 @@ export default function AgraPage() {
                   setVideoLoaded(true);
                   trackEvent('video_play', 'director-video-agra');
                 }}
-                className="absolute inset-0 w-full h-full group"
+                className="w-full h-full bg-gray-100 rounded-2xl flex flex-col items-center justify-center group"
                 aria-label="Play video"
               >
-                <Image
-                  src="https://img.youtube.com/vi/i385XxYdbJs/hqdefault.jpg"
-                  alt="Arun Singh Yadav — Why solar makes sense for every Indian home"
-                  fill
-                  style={{ objectFit: "cover" }}
-                />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-20 h-20 rounded-full bg-[#1B5E20] flex items-center justify-center shadow-lg group-hover:bg-green-900 transition-colors">
-                    <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </div>
+                <div className="w-20 h-20 rounded-full bg-[#1B5E20] flex items-center justify-center shadow-lg group-hover:bg-green-900 transition-colors">
+                  <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
                 </div>
+                <p className="text-gray-500 text-sm mt-3">Click to watch</p>
               </button>
             )}
           </div>
