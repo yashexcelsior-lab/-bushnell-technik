@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Image from "next/image";
 import LeadForm from "../components/LeadForm";
 import Footer from "../components/Footer";
@@ -61,6 +61,43 @@ const steps = [
 ];
 
 export default function AgraPage() {
+  const trackEvent = (eventName: string, label: string) => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', eventName, {
+        event_category: 'Engagement',
+        event_label: label,
+        value: 1
+      });
+    }
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPercent = Math.round(
+        (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100
+      );
+
+      if (scrollPercent >= 25 && !(window as any).scroll25) {
+        (window as any).scroll25 = true;
+        trackEvent('scroll_depth', '25_percent');
+      }
+      if (scrollPercent >= 50 && !(window as any).scroll50) {
+        (window as any).scroll50 = true;
+        trackEvent('scroll_depth', '50_percent');
+      }
+      if (scrollPercent >= 75 && !(window as any).scroll75) {
+        (window as any).scroll75 = true;
+        trackEvent('scroll_depth', '75_percent');
+      }
+      if (scrollPercent >= 90 && !(window as any).scroll90) {
+        (window as any).scroll90 = true;
+        trackEvent('scroll_depth', '90_percent');
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <div className="pb-16 md:pb-0">
@@ -84,6 +121,7 @@ export default function AgraPage() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', 'agra-landing')}
             className="bg-[#25D366] text-white font-semibold px-4 py-2 rounded-lg text-sm hover:bg-green-500 transition"
           >
             <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="inline mr-2" />WhatsApp
@@ -123,6 +161,7 @@ export default function AgraPage() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', 'agra-landing')}
               className="bg-[#25D366] text-white border-0 px-8 py-4 rounded-lg text-lg hover:bg-green-500 transition-colors"
             >
               <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="inline mr-2 invert" />WhatsApp Now
@@ -290,7 +329,10 @@ export default function AgraPage() {
           by Arun Singh Yadav, Sales Director, Bushnell Technik LLP
         </p>
         <div className="max-w-[800px] mx-auto mt-10">
-          <div className="relative aspect-video rounded-2xl shadow-xl overflow-hidden border-2 border-[#1B5E20]">
+          <div
+            onClick={() => trackEvent('video_play', 'director-video-agra')}
+            className="relative aspect-video rounded-2xl shadow-xl overflow-hidden border-2 border-[#1B5E20]"
+          >
             <iframe
               src="https://www.youtube.com/embed/i385XxYdbJs"
               title="Arun Singh Yadav — Why solar makes sense for every Indian home"
@@ -354,6 +396,7 @@ export default function AgraPage() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', 'agra-landing')}
             className="bg-[#8BC34A] text-gray-900 font-bold px-10 py-4 rounded-lg text-lg hover:bg-lime-500 transition-colors"
           >
             <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="inline mr-2" />WhatsApp Us Now
@@ -369,12 +412,14 @@ export default function AgraPage() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackEvent('whatsapp_click', 'agra-landing')}
           className="w-1/2 py-4 text-center font-bold text-base bg-[#25D366] text-white"
         >
           💬 WhatsApp
         </a>
         <a
           href={CALL_TEL}
+          onClick={() => trackEvent('call_click', 'agra-landing')}
           className="w-1/2 py-4 text-center font-bold text-base bg-[#1B5E20] text-white"
         >
           📞 Call Now
