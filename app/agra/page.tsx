@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import LeadForm from "../components/LeadForm";
 import Footer from "../components/Footer";
@@ -61,6 +61,8 @@ const steps = [
 ];
 
 export default function AgraPage() {
+  const [videoLoaded, setVideoLoaded] = useState(false);
+
   const trackEvent = (eventName: string, label: string) => {
     if (typeof window !== 'undefined' && (window as any).gtag) {
       (window as any).gtag('event', eventName, {
@@ -329,17 +331,40 @@ export default function AgraPage() {
           by Arun Singh Yadav, Sales Director, Bushnell Technik LLP
         </p>
         <div className="max-w-[800px] mx-auto mt-10">
-          <div
-            onClick={() => trackEvent('video_play', 'director-video-agra')}
-            className="relative aspect-video rounded-2xl shadow-xl overflow-hidden border-2 border-[#1B5E20]"
-          >
-            <iframe
-              src="https://www.youtube.com/embed/i385XxYdbJs"
-              title="Arun Singh Yadav — Why solar makes sense for every Indian home"
-              className="absolute inset-0 w-full h-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+          <div className="relative aspect-video rounded-2xl shadow-xl overflow-hidden border-2 border-[#1B5E20]">
+            {videoLoaded ? (
+              <iframe
+                src="https://www.youtube.com/embed/i385XxYdbJs?autoplay=1"
+                title="Arun Singh Yadav — Why solar makes sense for every Indian home"
+                className="absolute inset-0 w-full h-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setVideoLoaded(true);
+                  trackEvent('video_play', 'director-video-agra');
+                }}
+                className="absolute inset-0 w-full h-full group"
+                aria-label="Play video"
+              >
+                <Image
+                  src="https://img.youtube.com/vi/i385XxYdbJs/maxresdefault.jpg"
+                  alt="Arun Singh Yadav — Why solar makes sense for every Indian home"
+                  fill
+                  style={{ objectFit: "cover" }}
+                />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-full bg-[#1B5E20] flex items-center justify-center shadow-lg group-hover:bg-green-900 transition-colors">
+                    <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                </div>
+              </button>
+            )}
           </div>
         </div>
       </section>
