@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Booking Confirmed | Bushnell Technik LLP",
@@ -12,5 +14,22 @@ export default function ThankYouLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <header className="w-full border-b border-gray-100 py-4 px-6">
+        <Link href="/">
+          <Image
+            src="/bushnell-logo-clean.png"
+            alt="Bushnell Technik LLP"
+            width={140}
+            height={40}
+          />
+        </Link>
+      </header>
+      {children}
+      <footer className="text-center text-sm text-gray-400 py-6 border-t border-gray-100">
+        © 2026 Bushnell Technik LLP. All Rights Reserved.
+      </footer>
+    </>
+  );
 }
