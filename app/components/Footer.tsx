@@ -173,6 +173,12 @@ export default function Footer() {
           >
             Privacy Policy
           </Link>
+          <Link
+            href="/cookie-policy"
+            className="text-xs text-white/60 hover:text-white transition-colors"
+          >
+            Cookie Policy
+          </Link>
         </div>
       </div>
     </footer>
