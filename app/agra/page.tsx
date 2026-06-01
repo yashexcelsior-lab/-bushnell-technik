@@ -152,10 +152,10 @@ export default function AgraPage() {
             Get up to ₹1,08,000 government subsidy. Free site visit. Installation
             in 2–3 days. Trusted by 100+ Agra families.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 w-full max-w-xs sm:max-w-sm">
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <a
               href="#lead-form"
-              className="w-full px-6 py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-white text-[#1B5E20] hover:bg-white/90 transition"
+              className="w-44 px-6 py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-white text-[#1B5E20] hover:bg-white/90 transition"
             >
               Book Free Site Visit →
             </a>
@@ -164,7 +164,7 @@ export default function AgraPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('whatsapp_click', 'agra-landing')}
-              className="w-full px-6 py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-[#25D366] text-white hover:bg-green-500 transition"
+              className="w-44 px-6 py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-[#25D366] text-white hover:bg-green-500 transition"
             >
               <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="invert" />
               WhatsApp Now
