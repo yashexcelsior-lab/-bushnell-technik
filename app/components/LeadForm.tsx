@@ -213,7 +213,6 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
       }),
       keepalive: true,
       redirect: "follow",
-      headers: { "Content-Type": "application/json" },
     }).catch(console.error);
 
     if (typeof window !== "undefined" && (window as any).gtag) {
