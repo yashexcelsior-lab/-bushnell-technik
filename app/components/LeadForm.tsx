@@ -59,14 +59,19 @@ function PillSelector({
 
 function TextInput({
   label,
+  id,
   ...props
-}: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+}: { label: string; id?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div>
-      <label className="block text-sm font-medium text-white/80 mb-1.5">
+      <label
+        htmlFor={id}
+        className="block text-sm font-medium text-white/80 mb-1.5"
+      >
         {label}
       </label>
       <input
+        id={id}
         {...props}
         className="w-full bg-white/10 border border-white/20 text-white placeholder-white/35 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-accent transition-colors"
       />
@@ -83,7 +88,10 @@ function PhoneInput({
 }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-white/80 mb-1.5">
+      <label
+        htmlFor="phone"
+        className="block text-sm font-medium text-white/80 mb-1.5"
+      >
         WhatsApp Number
       </label>
       <div className="flex">
@@ -91,6 +99,7 @@ function PhoneInput({
           +91
         </span>
         <input
+          id="phone"
           type="tel"
           inputMode="numeric"
           placeholder="98765 43210"
@@ -98,6 +107,7 @@ function PhoneInput({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           required
+          autoComplete="tel"
           className="flex-1 bg-white/10 border border-white/20 text-white placeholder-white/35 rounded-r px-3 py-2.5 text-sm focus:outline-none focus:border-accent transition-colors"
         />
       </div>
@@ -125,8 +135,7 @@ function SelectInput({
   );
 }
 
-const WEBHOOK_URL =
-  "https://script.google.com/macros/s/AKfycbypt8f8knQka9TzDpBiccymO3v_NWOjSYmVnLRtnkcxjsqevtXnrjvDQpEtXDnm_vxX/exec";
+const WEBHOOK_URL = process.env.NEXT_PUBLIC_WEBHOOK_URL!;
 
 const tabs: { id: Tab; label: string }[] = [
   { id: "residential", label: "Residential" },
@@ -142,6 +151,7 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<Tab>("residential");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const [residential, setResidential] = useState<ResidentialData>({
     name: "",
@@ -168,6 +178,23 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
     e.preventDefault();
     if (loading) return;
     setLoading(true);
+    setError("");
+
+    const phone =
+      activeTab === "residential"
+        ? residential.whatsapp
+        : activeTab === "commercial"
+          ? commercial.whatsapp
+          : ground.whatsapp;
+
+    const validPhone = /^[6-9]\d{9}$/;
+    if (!validPhone.test(phone)) {
+      setError("Please enter a valid 10-digit Indian mobile number.");
+      setLoading(false);
+      return;
+    }
+
+    const submissionId = crypto.randomUUID();
 
     const data =
       activeTab === "residential"
@@ -178,7 +205,12 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
 
     void fetch(WEBHOOK_URL, {
       method: "POST",
-      body: JSON.stringify({ ...data, source }),
+      body: JSON.stringify({
+        ...data,
+        source,
+        leadId: submissionId,
+        submittedAt: new Date().toISOString(),
+      }),
       keepalive: true,
       headers: { "Content-Type": "application/json" },
     }).catch(console.error);
@@ -219,9 +251,11 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
         {activeTab === "residential" && (
           <>
             <TextInput
+              id="name"
               label="Full Name"
               type="text"
               placeholder="Your full name"
+              autoComplete="name"
               value={residential.name}
               onChange={(e) =>
                 setResidential({ ...residential, name: e.target.value })
@@ -236,6 +270,7 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
                 }
               />
               <TextInput
+                id="pincode"
                 label="Pin Code"
                 type="text"
                 inputMode="numeric"
@@ -248,15 +283,23 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
                 required
               />
             </div>
+            {error && (
+              <p className="text-red-500 text-sm mt-1">{error}</p>
+            )}
             <div>
-              <p className="text-sm font-medium text-white/80 mb-2">
+              <label
+                htmlFor="bill"
+                className="block text-sm font-medium text-white/80 mb-2"
+              >
                 Monthly Electricity Bill
-              </p>
-              <PillSelector
-                options={["<₹1,500", "₹1.5k–2.5k", "₹2.5k–4k", "₹4k–8k", ">₹8,000"]}
-                value={residential.bill}
-                onChange={(v) => setResidential({ ...residential, bill: v })}
-              />
+              </label>
+              <div id="bill">
+                <PillSelector
+                  options={["<₹1,500", "₹1.5k–2.5k", "₹2.5k–4k", "₹4k–8k", ">₹8,000"]}
+                  value={residential.bill}
+                  onChange={(v) => setResidential({ ...residential, bill: v })}
+                />
+              </div>
             </div>
           </>
         )}
@@ -265,9 +308,11 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
         {activeTab === "commercial" && (
           <>
             <TextInput
+              id="name"
               label="Full Name"
               type="text"
               placeholder="Your full name"
+              autoComplete="name"
               value={commercial.name}
               onChange={(e) =>
                 setCommercial({ ...commercial, name: e.target.value })
@@ -282,6 +327,7 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
                 }
               />
               <TextInput
+                id="pincode"
                 label="Pin Code"
                 type="text"
                 inputMode="numeric"
@@ -294,6 +340,9 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
                 required
               />
             </div>
+            {error && (
+              <p className="text-red-500 text-sm mt-1">{error}</p>
+            )}
             <SelectInput
               label="Business Type"
               value={commercial.businessType}
@@ -317,14 +366,19 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
               ))}
             </SelectInput>
             <div>
-              <p className="text-sm font-medium text-white/80 mb-2">
+              <label
+                htmlFor="bill"
+                className="block text-sm font-medium text-white/80 mb-2"
+              >
                 Monthly Electricity Bill
-              </p>
-              <PillSelector
-                options={["<₹25,000", "₹25k–1L", "₹1L–5L", ">₹5L"]}
-                value={commercial.bill}
-                onChange={(v) => setCommercial({ ...commercial, bill: v })}
-              />
+              </label>
+              <div id="bill">
+                <PillSelector
+                  options={["<₹25,000", "₹25k–1L", "₹1L–5L", ">₹5L"]}
+                  value={commercial.bill}
+                  onChange={(v) => setCommercial({ ...commercial, bill: v })}
+                />
+              </div>
             </div>
           </>
         )}
@@ -333,9 +387,11 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
         {activeTab === "ground" && (
           <>
             <TextInput
+              id="name"
               label="Full Name"
               type="text"
               placeholder="Your full name"
+              autoComplete="name"
               value={ground.name}
               onChange={(e) =>
                 setGround({ ...ground, name: e.target.value })
@@ -348,6 +404,7 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
                 onChange={(v) => setGround({ ...ground, whatsapp: v })}
               />
               <TextInput
+                id="pincode"
                 label="Pin Code"
                 type="text"
                 inputMode="numeric"
@@ -360,6 +417,9 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
                 required
               />
             </div>
+            {error && (
+              <p className="text-red-500 text-sm mt-1">{error}</p>
+            )}
             <div>
               <p className="text-sm font-medium text-white/80 mb-2">
                 Land Available
