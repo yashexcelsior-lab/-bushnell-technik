@@ -165,7 +165,7 @@ export default function Footer() {
       <div className="bg-[#164d1a] border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-center">
           <p className="text-xs text-white/60">
-            © 2025 Bushnell Technik LLP. All Rights Reserved.
+            © 2026 Bushnell Technik LLP. All Rights Reserved.
           </p>
         </div>
       </div>

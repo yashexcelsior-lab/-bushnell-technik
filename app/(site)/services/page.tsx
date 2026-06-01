@@ -188,7 +188,7 @@ export default function ServicesPage() {
                   Typical residential systems we install range from{" "}
                   <strong>1 kW to 10 kW</strong>. With UPNEDA and PM Surya Ghar
                   registration, eligible customers receive subsidies directly
-                  from the government — up to ₹78,000 for a 3 kW system.
+                  from the government — subsidy support up to ₹1,08,000 for eligible customers.
                 </p>
               </div>
 
@@ -199,7 +199,7 @@ export default function ServicesPage() {
                 <ul className="text-sm text-gray-600 space-y-1.5 mt-2">
                   {[
                     "Up to 90% reduction in monthly electricity bill",
-                    "PM Surya Ghar subsidy up to ₹78,000",
+                    "PM Surya Ghar subsidy support up to ₹1,08,000 for eligible customers",
                     "25-year panel performance warranty",
                     "Free site visit and quotation",
                     "Net metering coordinated with DISCOM",

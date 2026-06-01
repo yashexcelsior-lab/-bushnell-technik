@@ -462,7 +462,7 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
           type="submit"
           className="w-full bg-accent text-dark font-semibold py-3 rounded text-sm hover:bg-accent/90 transition-colors mt-2"
         >
-          Get My Free Quote →
+          Send My Request →
         </button>
       </form>
     </div>

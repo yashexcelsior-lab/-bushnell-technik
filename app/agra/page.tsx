@@ -117,7 +117,7 @@ export default function AgraPage() {
             href="#lead-form"
             className="hidden sm:block bg-[#1B5E20] text-white font-semibold px-4 py-2 rounded-lg text-sm hover:bg-green-900 transition"
           >
-            Get Free Site Visit
+            Book Free Site Visit →
           </a>
           <a
             href={WHATSAPP_URL}
@@ -152,21 +152,22 @@ export default function AgraPage() {
             Get up to ₹1,08,000 government subsidy. Free site visit. Installation
             in 2–3 days. Trusted by 100+ Agra families.
           </p>
-          <div className="mt-8 flex gap-4 flex-wrap">
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 w-full max-w-xs sm:max-w-sm">
             <a
               href="#lead-form"
-              className="bg-white text-green-800 font-bold px-8 py-4 rounded-lg text-lg hover:bg-green-50 transition-colors"
+              className="w-full px-6 py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-white text-[#1B5E20] hover:bg-white/90 transition"
             >
-              Get Free Site Visit →
+              Book Free Site Visit →
             </a>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('whatsapp_click', 'agra-landing')}
-              className="bg-[#25D366] text-white border-0 px-8 py-4 rounded-lg text-lg hover:bg-green-500 transition-colors"
+              className="w-full px-6 py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-[#25D366] text-white hover:bg-green-500 transition"
             >
-              <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="inline mr-2 invert" />WhatsApp Now
+              <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="invert" />
+              WhatsApp Now
             </a>
           </div>
         </div>
@@ -220,7 +221,7 @@ export default function AgraPage() {
             href="#lead-form"
             className="bg-[#1B5E20] text-white px-8 py-4 rounded-lg inline-block hover:bg-green-900 transition-colors font-semibold"
           >
-            Get My Free Assessment →
+            Book Free Site Visit →
           </a>
         </div>
       </section>
@@ -403,13 +404,7 @@ export default function AgraPage() {
           Join 100+ Agra families already saving with solar. Get your free site
           visit today.
         </p>
-        <div className="flex gap-4 justify-center flex-wrap mt-10">
-          <a
-            href="#lead-form"
-            className="bg-[#1B5E20] text-white font-bold px-10 py-4 rounded-lg text-lg hover:bg-green-900 transition-colors"
-          >
-            Book Free Site Visit →
-          </a>
+        <div className="flex justify-center mt-10">
           <a
             href={WHATSAPP_URL}
             target="_blank"
@@ -431,16 +426,25 @@ export default function AgraPage() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent('whatsapp_click', 'agra-landing')}
-          className="w-1/2 py-4 text-center font-bold text-base bg-[#25D366] text-white"
+          className="w-1/2 py-4 font-bold text-base bg-[#25D366] text-white flex items-center justify-center gap-2"
         >
-          💬 WhatsApp
+          <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="invert" />
+          WhatsApp
         </a>
         <a
-          href={CALL_TEL}
-          onClick={() => trackEvent('call_click', 'agra-landing')}
-          className="w-1/2 py-4 text-center font-bold text-base bg-[#1B5E20] text-white"
+          href="#lead-form"
+          className="w-1/2 py-4 font-bold text-base bg-[#1B5E20] text-white flex items-center justify-center gap-2"
+          onClick={() => {
+            if (typeof window !== 'undefined' && (window as any).gtag) {
+              (window as any).gtag('event', 'sticky_site_visit_click', {
+                event_category: 'Lead',
+                event_label: 'agra-mobile-sticky',
+                value: 1
+              });
+            }
+          }}
         >
-          📞 Call Now
+          📅 Book Site Visit
         </a>
       </div>
     </div>

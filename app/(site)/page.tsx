@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import LeadForm from "../components/LeadForm";
 import FAQAccordion from "../components/FAQAccordion";
+import WhatsAppHeroButton from "../components/WhatsAppHeroButton";
 
 export const metadata: Metadata = {
-  title: "Solar EPC Company in UP | Bushnell Technik LLP",
+  title: "India's Trusted Solar EPC Partner | Bushnell Technik LLP",
   description:
-    "Bushnell Technik LLP — UPNEDA & PM Surya Ghar registered Solar EPC partner in Uttar Pradesh. We handle everything from site visit to subsidy disbursement for residential, commercial, and ground-mounted solar.",
+    "Bushnell Technik LLP — Pan India Solar EPC Company. UPNEDA & PM Surya Ghar registered. Subsidy support up to ₹1,08,000 for eligible customers. Residential, commercial and ground-mounted solar solutions.",
   keywords:
     "solar EPC UP, rooftop solar Agra, rooftop solar Aligarh, PM Surya Ghar, UPNEDA solar installer, solar subsidy Uttar Pradesh",
 };
@@ -195,12 +196,12 @@ export default function HomePage() {
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
-              Powering Tomorrow With Solar Energy
+              India&apos;s Trusted Solar EPC Partner
             </h1>
             <p className="mt-6 text-base md:text-lg text-white/80 leading-relaxed max-w-2xl">
-              India&apos;s trusted Solar EPC partner. Registered under UPNEDA &amp; PM
-              Surya Ghar — we handle everything from free site visit to subsidy
-              disbursement, across the country.
+              Pan India Solar EPC Company. UPNEDA &amp; PM Surya Ghar Registered.
+              Free site visit. Subsidy support up to ₹1,08,000 for eligible
+              customers. Fast installation and end-to-end subsidy assistance.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
@@ -209,12 +210,7 @@ export default function HomePage() {
               >
                 Get Free Assessment
               </Link>
-              <Link
-                href="/services"
-                className="border-2 border-white text-white font-semibold px-8 py-4 rounded-lg hover:bg-white/10 transition-colors text-base"
-              >
-                View Our Work
-              </Link>
+              <WhatsAppHeroButton />
             </div>
           </div>
         </div>
@@ -284,7 +280,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <header className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold">
-              Why Businesses Trust Bushnell Technik
+              Why Bushnell Technik is Trusted Solar EPC Partner
             </h2>
           </header>
 
