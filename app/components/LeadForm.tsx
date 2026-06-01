@@ -139,7 +139,6 @@ interface LeadFormProps {
 
 export default function LeadForm({ source = "home-page" }: LeadFormProps) {
   const [activeTab, setActiveTab] = useState<Tab>("residential");
-  const [submitted, setSubmitted] = useState(false);
 
   const [residential, setResidential] = useState<ResidentialData>({
     name: "",
@@ -191,40 +190,7 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
         value: 1
       });
     }
-    setSubmitted(true);
-  }
-
-  if (submitted) {
-    return (
-      <div className="text-center py-10">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/20 mb-4">
-          <svg
-            className="w-8 h-8 text-accent"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M5 13l4 4L19 7"
-            />
-          </svg>
-        </div>
-        <h3 className="text-xl font-semibold text-white mb-2">Thank you!</h3>
-        <p className="text-white/75">
-          Our team will call you within 24 hours.
-        </p>
-        <button
-          onClick={() => setSubmitted(false)}
-          className="mt-6 text-sm text-accent hover:underline"
-        >
-          Submit another request
-        </button>
-      </div>
-    );
+    window.location.href = `/agra/thank-you?source=${source}`;
   }
 
   return (
