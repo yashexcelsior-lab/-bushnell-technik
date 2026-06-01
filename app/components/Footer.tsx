@@ -163,10 +163,16 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="bg-[#164d1a] border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-center items-center gap-3">
           <p className="text-xs text-white/60">
             © 2026 Bushnell Technik LLP. All Rights Reserved.
           </p>
+          <Link
+            href="/privacy-policy"
+            className="text-xs text-white/60 hover:text-white transition-colors"
+          >
+            Privacy Policy
+          </Link>
         </div>
       </div>
     </footer>
