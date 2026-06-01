@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
@@ -58,19 +57,25 @@ export default function ThankYouPage() {
         <p className="font-semibold text-gray-900 mb-4">What happens next?</p>
         <div className="space-y-4">
           <div className="flex items-start gap-3">
-            <span className="text-xl">📞</span>
+            <div className="w-6 h-6 rounded-full bg-[#1B5E20] text-white text-xs flex items-center justify-center font-bold flex-shrink-0">
+              1
+            </div>
             <p className="text-gray-600 text-sm">
               Our team will call you within 2 hours
             </p>
           </div>
           <div className="flex items-start gap-3">
-            <span className="text-xl">🏠</span>
+            <div className="w-6 h-6 rounded-full bg-[#1B5E20] text-white text-xs flex items-center justify-center font-bold flex-shrink-0">
+              2
+            </div>
             <p className="text-gray-600 text-sm">
               We visit your home for free — no cost, no obligation
             </p>
           </div>
           <div className="flex items-start gap-3">
-            <span className="text-xl">📋</span>
+            <div className="w-6 h-6 rounded-full bg-[#1B5E20] text-white text-xs flex items-center justify-center font-bold flex-shrink-0">
+              3
+            </div>
             <p className="text-gray-600 text-sm">
               You receive a custom quote with exact savings and subsidy details
             </p>
@@ -78,29 +83,17 @@ export default function ThankYouPage() {
         </div>
       </div>
 
-      <p className="text-gray-500 text-sm mt-8">
-        Want to confirm your booking now?
-      </p>
-
-      <a
-        href="https://wa.me/919274550476?text=Hi%2C%20I%20just%20submitted%20a%20form%20on%20your%20website%20and%20wanted%20to%20confirm%20my%20free%20site%20visit%20booking."
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 bg-[#25D366] text-white font-semibold px-8 py-3 rounded-lg flex items-center gap-2 hover:bg-green-500 transition"
-      >
-        <Image
-          src="/whatsapp.svg"
-          alt="WhatsApp"
-          width={20}
-          height={20}
-          className="invert"
-        />
-        WhatsApp Us Now
-      </a>
-
-      <Link href="/" className="text-[#1B5E20] text-sm mt-6 hover:underline">
-        ← Back to Home
-      </Link>
+      <div className="flex flex-col items-center gap-3 mt-8">
+        <Link
+          href="/agra"
+          className="bg-[#1B5E20] text-white font-semibold px-8 py-3 rounded-lg hover:bg-green-800 transition"
+        >
+          Back to Agra Solar Page
+        </Link>
+        <Link href="/" className="text-gray-500 text-sm hover:underline">
+          ← Back to Home
+        </Link>
+      </div>
     </div>
   );
 }
