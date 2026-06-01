@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 type Tab = "residential" | "commercial" | "ground";
 
@@ -138,7 +139,9 @@ interface LeadFormProps {
 }
 
 export default function LeadForm({ source = "home-page" }: LeadFormProps) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<Tab>("residential");
+  const [loading, setLoading] = useState(false);
 
   const [residential, setResidential] = useState<ResidentialData>({
     name: "",
@@ -163,6 +166,9 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (loading) return;
+    setLoading(true);
+
     const data =
       activeTab === "residential"
         ? { type: "Residential", ...residential }
@@ -170,27 +176,22 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
           ? { type: "Commercial & Industrial", ...commercial }
           : { type: "Ground Mounted", ...ground };
 
-    try {
-      const params = new URLSearchParams({
-        ...data,
-        source: source,
-      });
+    void fetch(WEBHOOK_URL, {
+      method: "POST",
+      body: JSON.stringify({ ...data, source }),
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+    }).catch(console.error);
 
-      await fetch(`${WEBHOOK_URL}?${params.toString()}`, {
-        method: "GET",
-        mode: "no-cors",
-      });
-    } catch (err) {
-      console.error("Submission error:", err);
-    }
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'form_submit', {
-        event_category: 'Lead',
+    if (typeof window !== "undefined" && (window as any).gtag) {
+      (window as any).gtag("event", "form_submit", {
+        event_category: "Lead",
         event_label: source,
-        value: 1
+        value: 1,
       });
     }
-    window.location.href = `/agra/thank-you?source=${source}`;
+
+    router.push(`/agra/thank-you?source=${encodeURIComponent(source)}`);
   }
 
   return (
@@ -426,9 +427,10 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
 
         <button
           type="submit"
-          className="w-full bg-accent text-dark font-semibold py-3 rounded text-sm hover:bg-accent/90 transition-colors mt-2"
+          disabled={loading}
+          className="w-full bg-accent text-dark font-semibold py-3 rounded text-sm hover:bg-accent/90 transition-colors mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          Send My Request →
+          {loading ? "Submitting..." : "Send My Request →"}
         </button>
       </form>
     </div>

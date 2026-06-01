@@ -49,8 +49,7 @@ export default function ThankYouPage() {
       </h1>
 
       <p className="text-gray-600 text-center mt-3 max-w-md">
-        Our Agra team will call you within 2 hours to schedule your free site
-        visit.
+        Our team will get in touch with you shortly.
       </p>
 
       <div className="bg-gray-50 rounded-xl p-6 mt-8 max-w-md w-full">
@@ -85,13 +84,10 @@ export default function ThankYouPage() {
 
       <div className="flex flex-col items-center gap-3 mt-8">
         <Link
-          href="/agra"
+          href="/"
           className="bg-[#1B5E20] text-white font-semibold px-8 py-3 rounded-lg hover:bg-green-800 transition"
         >
-          Back to Agra Solar Page
-        </Link>
-        <Link href="/" className="text-gray-500 text-sm hover:underline">
-          ← Back to Home
+          Back to Home
         </Link>
       </div>
     </div>
