@@ -212,6 +212,7 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
         submittedAt: new Date().toISOString(),
       }),
       keepalive: true,
+      redirect: "follow",
       headers: { "Content-Type": "application/json" },
     }).catch(console.error);
 
