@@ -376,6 +376,7 @@ export default function HomePage() {
                 alt="Solar consultation and installation process"
                 fill
                 className="object-cover rounded-2xl shadow-lg"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
             </div>
           </div>
