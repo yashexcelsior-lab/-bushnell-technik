@@ -30,6 +30,7 @@ export default function Navbar() {
               width={150}
               height={50}
               priority
+              style={{ width: 'auto', height: 'auto' }}
             />
           </Link>
 

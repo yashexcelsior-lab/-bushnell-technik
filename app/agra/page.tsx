@@ -111,6 +111,7 @@ export default function AgraPage() {
           width={140}
           height={50}
           className="object-contain"
+          style={{ width: 'auto', height: 'auto' }}
         />
         <div className="flex items-center gap-3">
           <a
@@ -139,6 +140,7 @@ export default function AgraPage() {
           fill
           style={{ objectFit: "cover" }}
           priority
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         <div className="absolute inset-0 bg-black/55" />
         <div className="relative z-10 flex flex-col justify-center pl-6 md:pl-20 py-20 max-w-4xl">
@@ -209,6 +211,7 @@ export default function AgraPage() {
             width={900}
             height={500}
             className="rounded-xl shadow-lg w-full h-auto"
+            style={{ width: 'auto', height: 'auto' }}
           />
         </div>
         <div className="text-center mt-6">
@@ -287,6 +290,7 @@ export default function AgraPage() {
                   fill
                   style={{ objectFit: "cover" }}
                   className="rounded-xl"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
               </div>
               <p className="text-center text-gray-600 text-sm mt-3 font-medium">
@@ -379,6 +383,7 @@ export default function AgraPage() {
             width={700}
             height={467}
             className="rounded-2xl shadow-xl w-full h-auto"
+            style={{ width: 'auto', height: 'auto' }}
           />
         </div>
         <div className="flex flex-col md:flex-row justify-center gap-12 mt-10 text-white text-center">
