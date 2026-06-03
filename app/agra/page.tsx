@@ -111,7 +111,7 @@ export default function AgraPage() {
           width={140}
           height={50}
           className="object-contain"
-          style={{ width: 'auto', height: 'auto' }}
+          style={{ height: 'auto' }}
         />
         <div className="flex items-center gap-3">
           <a
@@ -211,7 +211,7 @@ export default function AgraPage() {
             width={900}
             height={500}
             className="rounded-xl shadow-lg w-full h-auto"
-            style={{ width: 'auto', height: 'auto' }}
+            style={{ height: 'auto' }}
           />
         </div>
         <div className="text-center mt-6">
@@ -383,7 +383,7 @@ export default function AgraPage() {
             width={700}
             height={467}
             className="rounded-2xl shadow-xl w-full h-auto"
-            style={{ width: 'auto', height: 'auto' }}
+            style={{ height: 'auto' }}
           />
         </div>
         <div className="flex flex-col md:flex-row justify-center gap-12 mt-10 text-white text-center">
