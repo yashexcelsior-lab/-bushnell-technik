@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 type Tab = "residential" | "commercial" | "ground";
 
@@ -147,8 +147,10 @@ interface LeadFormProps {
   source?: string;
 }
 
-export default function LeadForm({ source = "home-page" }: LeadFormProps) {
+function LeadFormInner({ source = "home-page" }: LeadFormProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const utmTerm = searchParams.get('utm_term') || '';
   const [activeTab, setActiveTab] = useState<Tab>("residential");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -208,6 +210,7 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
       body: JSON.stringify({
         ...data,
         source,
+        utm_keyword: utmTerm,
         leadId: submissionId,
         submittedAt: new Date().toISOString(),
       }),
@@ -494,5 +497,13 @@ export default function LeadForm({ source = "home-page" }: LeadFormProps) {
         </button>
       </form>
     </div>
+  );
+}
+
+export default function LeadForm(props: LeadFormProps) {
+  return (
+    <Suspense>
+      <LeadFormInner {...props} />
+    </Suspense>
   );
 }
