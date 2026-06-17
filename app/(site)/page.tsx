@@ -182,7 +182,7 @@ export default function HomePage() {
   return (
     <>
       {/* ── HERO ── */}
-      <section className="relative text-white overflow-hidden min-h-[90vh] flex items-center">
+      <section className="relative text-white overflow-hidden min-h-[90dvh] flex items-center">
         <Image
           src="/hero-solar.webp"
           alt=""

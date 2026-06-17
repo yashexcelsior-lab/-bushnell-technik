@@ -46,7 +46,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body suppressHydrationWarning className="font-sans antialiased flex flex-col min-h-screen">
+      <body suppressHydrationWarning className="font-sans antialiased flex flex-col min-h-dvh">
         {children}
         <Analytics />
         <SpeedInsights />

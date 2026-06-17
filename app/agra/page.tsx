@@ -133,7 +133,7 @@ export default function AgraPage() {
       </header>
 
       {/* ── SECTION 2: Hero ── */}
-      <section className="min-h-[85vh] relative overflow-hidden flex items-center">
+      <section className="min-h-[85dvh] relative overflow-hidden flex items-center">
         <Image
           src="/agra-hero.webp"
           alt="Rooftop solar installation in Agra"
