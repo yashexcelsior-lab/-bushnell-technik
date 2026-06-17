@@ -92,7 +92,7 @@ function PhoneInput({
         htmlFor="phone"
         className="block text-sm font-medium text-white/80 mb-1.5"
       >
-        WhatsApp Number
+        Phone Number / WhatsApp Number
       </label>
       <div className="flex">
         <span className="bg-white/10 border border-white/20 border-r-0 text-white/50 px-3 py-2.5 rounded-l text-sm select-none">
