@@ -493,9 +493,14 @@ function LeadFormInner({ source = "home-page" }: LeadFormProps) {
           disabled={loading}
           className="w-full bg-accent text-dark font-semibold py-3 rounded text-sm hover:bg-accent/90 transition-colors mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {loading ? "Submitting..." : "Send My Request →"}
+          {loading ? "Submitting..." : source === "agra-landing" ? "Book My Free Site Visit" : "Send My Request →"}
         </button>
       </form>
+      {source === "agra-landing" && (
+        <p className="text-center text-white/60 text-xs mt-3">
+          Our team will call you within 2 hours.
+        </p>
+      )}
     </div>
   );
 }

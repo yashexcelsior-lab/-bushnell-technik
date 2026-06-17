@@ -52,6 +52,10 @@ export default function ThankYouPage() {
         Our team will get in touch with you shortly.
       </p>
 
+      <p className="text-sm text-gray-500 text-center mt-2">
+        No cost, no obligation.
+      </p>
+
       <div className="bg-gray-50 rounded-xl p-6 mt-8 max-w-md w-full">
         <p className="font-semibold text-gray-900 mb-4">What happens next?</p>
         <div className="space-y-4">
