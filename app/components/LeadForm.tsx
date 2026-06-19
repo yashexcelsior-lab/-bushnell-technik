@@ -238,7 +238,7 @@ function LeadFormInner({ source = "home-page" }: LeadFormProps) {
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 py-2 px-2 rounded text-sm font-medium transition-colors text-center ${
+            className={`flex-1 min-w-0 py-2 px-2 rounded text-sm font-medium transition-colors text-center ${
               activeTab === tab.id
                 ? "bg-white text-dark shadow-sm"
                 : "text-white/65 hover:text-white"

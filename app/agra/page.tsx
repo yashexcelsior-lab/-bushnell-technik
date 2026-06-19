@@ -425,7 +425,7 @@ export default function AgraPage() {
       <Footer />
 
       {/* ── STICKY MOBILE BOTTOM BAR ── */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t shadow-lg bg-white">
+      <div className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t shadow-lg bg-white" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
         <a
           href={WHATSAPP_URL}
           target="_blank"
