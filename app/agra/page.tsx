@@ -60,6 +60,70 @@ const steps = [
   },
 ];
 
+const AGRA_FAQS = [
+  {
+    q: "How much does a rooftop solar system cost in Agra?",
+    a: "A typical 3kW residential system costs between ₹1.8–2.2 lakh before subsidy. After the PM Surya Ghar government subsidy of up to ₹1,08,000, your net cost can be as low as ₹72,000–₹1.1 lakh. We provide a detailed, no-obligation quote after the free site visit.",
+  },
+  {
+    q: "How long does installation take?",
+    a: "Once you approve the quote and complete documentation, our Agra team installs your system in 2–3 days. The entire process from site visit to installation typically takes 7–10 days.",
+  },
+  {
+    q: "What is the PM Surya Ghar subsidy and am I eligible?",
+    a: "PM Surya Ghar Muft Bijli Yojana is a central government scheme providing subsidies up to ₹1,08,000 for residential rooftop solar. You are eligible if you own your home and have a valid electricity connection. We handle all the paperwork and subsidy application on your behalf.",
+  },
+  {
+    q: "Will solar work during power cuts?",
+    a: "A standard grid-tied solar system does not work during power cuts for safety reasons. However, we offer solar systems with battery backup that continue to power your home even during outages. Ask our team about battery options during the site visit.",
+  },
+  {
+    q: "How much roof space do I need?",
+    a: "A 3kW system requires approximately 200–250 square feet of shadow-free roof space. Our team checks this during the free site visit and recommends the right system size for your roof and electricity consumption.",
+  },
+  {
+    q: "What happens after I submit the form?",
+    a: "Our Agra team will call you within 2 hours to confirm a convenient time for the free site visit. There is no cost and no obligation — we visit, assess your roof, and give you a detailed quote. You decide whether to proceed.",
+  },
+];
+
+function AgraFAQ() {
+  const [open, setOpen] = useState<number | null>(null);
+
+  return (
+    <section className="bg-white py-16 px-6">
+      <div className="max-w-3xl mx-auto">
+        <h2 className="text-3xl font-bold text-center text-gray-900 mb-10">
+          Frequently Asked Questions
+        </h2>
+        <div className="divide-y divide-gray-200 border border-gray-200 rounded-xl overflow-hidden">
+          {AGRA_FAQS.map((faq, i) => (
+            <div key={i}>
+              <button
+                type="button"
+                onClick={() => setOpen(open === i ? null : i)}
+                className="w-full flex items-center justify-between px-6 py-5 text-left bg-white hover:bg-gray-50 transition-colors"
+                aria-expanded={open === i}
+              >
+                <span className="font-medium text-dark text-sm pr-4">{faq.q}</span>
+                <ChevronRight
+                  className={`w-5 h-5 text-primary shrink-0 transition-transform duration-200 ${open === i ? "rotate-90" : ""}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {open === i && (
+                <div className="px-6 pb-5 bg-white">
+                  <p className="text-sm text-gray-600 leading-relaxed">{faq.a}</p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function AgraPage() {
   const [videoLoaded, setVideoLoaded] = useState(false);
 
@@ -231,7 +295,7 @@ export default function AgraPage() {
 
       {/* ── SECTION 5: Lead Form ── */}
       <section id="lead-form" className="bg-[#1A1A1A] py-16 px-6">
-        <p className="text-sm text-accent text-center mb-4">⚡ Limited installation slots available this month — book your free site visit today.</p>
+        <p className="text-sm text-accent text-center mb-4"><Zap size={14} className="inline mr-1 text-accent" /> Limited installation slots available this month — book your free site visit today.</p>
         <h2 className="text-white text-3xl font-bold text-center">
           Book Your Free Solar Site Visit
         </h2>
@@ -272,6 +336,9 @@ export default function AgraPage() {
           ))}
         </div>
       </section>
+
+      {/* ── SECTION 6b: FAQ ── */}
+      <AgraFAQ />
 
       {/* ── SECTION 7: Project Proof ── */}
       <section className="bg-[#F8F9FA] py-16 px-6">
