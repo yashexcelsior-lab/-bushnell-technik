@@ -152,7 +152,7 @@ export default function AgraPage() {
           </h1>
           <p className="text-white/85 text-lg md:text-xl mt-4 max-w-xl">
             Get up to ₹1,08,000 government subsidy. Free site visit. Installation
-            in 2–3 days. Trusted by 100+ Agra families.
+            in 2–3 days. Trusted by 500+ installations across Agra & UP.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <a
@@ -231,6 +231,7 @@ export default function AgraPage() {
 
       {/* ── SECTION 5: Lead Form ── */}
       <section id="lead-form" className="bg-[#1A1A1A] py-16 px-6">
+        <p className="text-sm text-accent text-center mb-4">⚡ Limited installation slots available this month — book your free site visit today.</p>
         <h2 className="text-white text-3xl font-bold text-center">
           Book Your Free Solar Site Visit
         </h2>
@@ -406,7 +407,7 @@ export default function AgraPage() {
           Ready to Cut Your Electricity Bill?
         </h2>
         <p className="text-gray-600 text-lg mt-4 max-w-xl mx-auto">
-          Join 100+ Agra families already saving with solar. Get your free site
+          Join 500+ installations across Agra & UP already saving with solar. Get your free site
           visit today.
         </p>
         <div className="flex justify-center mt-10">

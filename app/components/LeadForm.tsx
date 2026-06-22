@@ -501,6 +501,11 @@ function LeadFormInner({ source = "home-page" }: LeadFormProps) {
           Our team will call you within 2 hours.
         </p>
       )}
+      {source === "agra-landing" && (
+        <p className="text-center text-white/50 text-xs mt-1">
+          Your details are safe with us and will only be used to schedule your free site visit.
+        </p>
+      )}
     </div>
   );
 }
