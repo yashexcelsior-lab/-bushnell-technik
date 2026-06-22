@@ -143,7 +143,6 @@ export default function AgraPage() {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         <div className="absolute inset-0 bg-black/55" />
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/60 to-transparent z-[1]" />
         <div className="relative z-10 flex flex-col justify-center pl-6 md:pl-20 py-20 max-w-4xl">
           <span className="bg-white/20 text-white text-sm px-4 py-1 rounded-full backdrop-blur-sm inline-block mb-4 w-fit">
             🏛️ UPNEDA &amp; PM Surya Ghar Registered
