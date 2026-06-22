@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import LeadForm from "../components/LeadForm";
 import Footer from "../components/Footer";
-import { MessageCircle, ChevronRight, ShieldCheck, Sun, Zap, IndianRupee, MapPin, Clock } from "lucide-react";
+import { MessageCircle, ChevronRight, ShieldCheck, Sun, Zap, IndianRupee, MapPin, Clock, Phone, CalendarCheck } from "lucide-react";
 
 const WHATSAPP_URL =
   "https://wa.me/919274550476?text=Hi%2C%20I%20want%20to%20know%20more%20about%20rooftop%20solar%20for%20my%20home.";
@@ -143,6 +143,7 @@ export default function AgraPage() {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/60 to-transparent z-[1]" />
         <div className="relative z-10 flex flex-col justify-center pl-6 md:pl-20 py-20 max-w-4xl">
           <span className="bg-white/20 text-white text-sm px-4 py-1 rounded-full backdrop-blur-sm inline-block mb-4 w-fit">
             🏛️ UPNEDA &amp; PM Surya Ghar Registered
@@ -428,7 +429,7 @@ export default function AgraPage() {
       <div className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t shadow-lg bg-white" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
         <a
           href={CALL_TEL}
-          className="w-1/3 py-4 font-bold text-base bg-[#1B5E20] text-white flex items-center justify-center gap-2"
+          className="w-1/3 py-4 font-bold text-base bg-[#1B5E20] text-white flex items-center justify-center gap-1.5"
           onClick={() => {
             if (typeof window !== 'undefined' && (window as any).gtag) {
               (window as any).gtag('event', 'call_now_click', {
@@ -439,9 +440,7 @@ export default function AgraPage() {
             }
           }}
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-          </svg>
+          <Phone size={18} />
           Call Now
         </a>
         <a
@@ -456,7 +455,7 @@ export default function AgraPage() {
         </a>
         <a
           href="#lead-form"
-          className="w-1/3 py-4 font-bold text-base bg-[#1B5E20] text-white flex items-center justify-center gap-2"
+          className="w-1/3 py-4 font-bold text-base bg-[#1B5E20] text-white flex items-center justify-center gap-1.5"
           onClick={() => {
             if (typeof window !== 'undefined' && (window as any).gtag) {
               (window as any).gtag('event', 'sticky_site_visit_click', {
@@ -467,7 +466,8 @@ export default function AgraPage() {
             }
           }}
         >
-          📅 Book Site Visit
+          <CalendarCheck size={18} />
+          Book Visit
         </a>
       </div>
     </div>
