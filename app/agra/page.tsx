@@ -427,18 +427,36 @@ export default function AgraPage() {
       {/* ── STICKY MOBILE BOTTOM BAR ── */}
       <div className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t shadow-lg bg-white" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
         <a
+          href={CALL_TEL}
+          className="w-1/3 py-4 font-bold text-base bg-[#1B5E20] text-white flex items-center justify-center gap-2"
+          onClick={() => {
+            if (typeof window !== 'undefined' && (window as any).gtag) {
+              (window as any).gtag('event', 'call_now_click', {
+                event_category: 'Lead',
+                event_label: 'agra-mobile-sticky',
+                value: 1
+              });
+            }
+          }}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+          </svg>
+          Call Now
+        </a>
+        <a
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent('whatsapp_click', 'agra-landing')}
-          className="w-1/2 py-4 font-bold text-base bg-[#25D366] text-white flex items-center justify-center gap-2"
+          className="w-1/3 py-4 font-bold text-base bg-[#25D366] text-white flex items-center justify-center gap-2"
         >
           <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="invert" />
           WhatsApp
         </a>
         <a
           href="#lead-form"
-          className="w-1/2 py-4 font-bold text-base bg-[#1B5E20] text-white flex items-center justify-center gap-2"
+          className="w-1/3 py-4 font-bold text-base bg-[#1B5E20] text-white flex items-center justify-center gap-2"
           onClick={() => {
             if (typeof window !== 'undefined' && (window as any).gtag) {
               (window as any).gtag('event', 'sticky_site_visit_click', {
