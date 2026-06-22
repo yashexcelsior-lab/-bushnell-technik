@@ -13,6 +13,11 @@
   --color-dark: #1a1a1a;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   color: #1a1a1a;
   background: #ffffff;
