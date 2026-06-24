@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import Link from "next/link";
 import LeadForm from "../components/LeadForm";
@@ -131,47 +132,25 @@ const PROJECT_IMAGES = [
 ];
 
 function TestimonialsCarousel() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    emblaApi.on("select", onSelect);
-    return () => { emblaApi.off("select", onSelect); };
-  }, [emblaApi, onSelect]);
+  const [emblaRef] = useEmblaCarousel(
+    { loop: true },
+    [Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true })]
+  );
 
   return (
-    <div>
-      <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex">
-          {testimonials.map((t) => (
-            <div key={t.name} className="flex-none w-full px-2">
-              <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#1B5E20]">
-                <p className="text-yellow-400">⭐⭐⭐⭐⭐</p>
-                <p className="text-gray-700 italic mt-2 leading-relaxed text-sm">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <p className="font-bold text-gray-900 mt-4">{t.name}</p>
-                <p className="text-gray-500 text-sm">{t.address}</p>
-              </div>
+    <div className="overflow-hidden" ref={emblaRef}>
+      <div className="flex">
+        {testimonials.map((t) => (
+          <div key={t.name} className="flex-none w-full px-2 pt-1">
+            <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#1B5E20]">
+              <p className="text-yellow-400">⭐⭐⭐⭐⭐</p>
+              <p className="text-gray-700 italic mt-2 leading-relaxed text-sm">
+                &ldquo;{t.quote}&rdquo;
+              </p>
+              <p className="font-bold text-gray-900 mt-4">{t.name}</p>
+              <p className="text-gray-500 text-sm">{t.address}</p>
             </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex justify-center gap-2 mt-4">
-        {testimonials.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            aria-label={`Go to testimonial ${i + 1}`}
-            onClick={() => emblaApi?.scrollTo(i)}
-            className={`w-2.5 h-2.5 rounded-full transition-colors ${i === selectedIndex ? "bg-[#1B5E20]" : "bg-gray-300"}`}
-          />
+          </div>
         ))}
       </div>
     </div>
@@ -179,54 +158,32 @@ function TestimonialsCarousel() {
 }
 
 function ProjectCarousel() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    emblaApi.on("select", onSelect);
-    return () => { emblaApi.off("select", onSelect); };
-  }, [emblaApi, onSelect]);
+  const [emblaRef] = useEmblaCarousel(
+    { loop: true },
+    [Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true })]
+  );
 
   return (
-    <div>
-      <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex">
-          {PROJECT_IMAGES.map((img) => (
-            <div key={img.caption} className="flex-none w-full px-2">
-              <div className="relative">
-                <div className="relative h-[300px] w-full rounded-xl shadow-md overflow-hidden">
-                  <Image
-                    src={img.src}
-                    alt={img.caption}
-                    fill
-                    style={{ objectFit: "cover" }}
-                    className="rounded-xl"
-                    sizes="100vw"
-                  />
-                </div>
-                <p className="text-center text-gray-600 text-sm mt-3 font-medium">
-                  {img.caption}
-                </p>
+    <div className="overflow-hidden" ref={emblaRef}>
+      <div className="flex">
+        {PROJECT_IMAGES.map((img) => (
+          <div key={img.caption} className="flex-none w-full px-2">
+            <div className="relative">
+              <div className="relative h-[300px] w-full rounded-xl shadow-md overflow-hidden">
+                <Image
+                  src={img.src}
+                  alt={img.caption}
+                  fill
+                  style={{ objectFit: "cover" }}
+                  className="rounded-xl"
+                  sizes="100vw"
+                />
               </div>
+              <p className="text-center text-gray-600 text-sm mt-3 font-medium">
+                {img.caption}
+              </p>
             </div>
-          ))}
-        </div>
-      </div>
-      <div className="flex justify-center gap-2 mt-4">
-        {PROJECT_IMAGES.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            aria-label={`Go to project ${i + 1}`}
-            onClick={() => emblaApi?.scrollTo(i)}
-            className={`w-2.5 h-2.5 rounded-full transition-colors ${i === selectedIndex ? "bg-[#1B5E20]" : "bg-gray-300"}`}
-          />
+          </div>
         ))}
       </div>
     </div>
