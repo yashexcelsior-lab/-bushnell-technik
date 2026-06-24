@@ -173,7 +173,7 @@ const PROJECT_IMAGES = [
 
 function TestimonialsCarousel() {
   const [emblaRef] = useEmblaCarousel(
-    { loop: true, align: "center", containScroll: "trimSnaps" },
+    { loop: true, align: "center" },
     [Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
 
