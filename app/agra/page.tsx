@@ -129,10 +129,10 @@ function AgraFAQ() {
 const PROJECT_IMAGES = [
   { src: "/agra-hero.webp", caption: "Azizpur, Uttar Pradesh" },
   { src: "/agra-project-1.webp", caption: "Bamrauli Ahir, Agra" },
-  { src: "/Image 10.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
-  { src: "/Image 11.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
-  { src: "/Image 12.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
-  { src: "/Image 13.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
+  { src: "/agra-install-3.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
+  { src: "/agra-install-4.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
+  { src: "/agra-install-5.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
+  { src: "/agra-install-6.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
 ];
 
 function TestimonialsCarousel() {
@@ -419,25 +419,25 @@ export default function AgraPage() {
         <div className="md:hidden max-w-xl mx-auto mt-10">
           <ProjectCarousel />
         </div>
-        {/* Desktop: static grid */}
-        <div className="hidden md:grid grid-cols-2 gap-6 max-w-4xl mx-auto mt-10">
-          {PROJECT_IMAGES.map((img) => (
-            <div key={img.caption} className="relative">
-              <div className="relative h-[300px] w-full rounded-xl shadow-md overflow-hidden">
-                <Image
-                  src={img.src}
-                  alt={img.alt ?? img.caption}
-                  fill
-                  style={{ objectFit: "cover" }}
-                  className="rounded-xl"
-                  sizes="(max-width: 1200px) 50vw, 33vw"
-                />
+        {/* Desktop: hover-effect 3-column grid */}
+        <div className="hidden md:block mt-10">
+          <div className="grid grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {PROJECT_IMAGES.map((img) => (
+              <div key={img.src} className="relative overflow-hidden rounded-xl shadow-md group cursor-pointer transition-shadow duration-300 hover:shadow-xl">
+                <div className="relative h-[280px] w-full">
+                  <Image
+                    src={img.src}
+                    alt={img.alt ?? img.caption}
+                    fill
+                    style={{ objectFit: "cover" }}
+                    className="transition-transform duration-300 ease-in-out group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                </div>
+                <p className="text-sm text-center text-gray-600 mt-2 pb-3">{img.caption}</p>
               </div>
-              <p className="text-center text-gray-600 text-sm mt-3 font-medium">
-                {img.caption}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
         <p className="text-gray-500 text-sm text-center mt-6">
           GPS-verified installations across Agra and Uttar Pradesh
@@ -453,21 +453,28 @@ export default function AgraPage() {
         <div className="md:hidden max-w-xl mx-auto mt-10">
           <TestimonialsCarousel />
         </div>
-        {/* Desktop: static grid */}
-        <div className="hidden md:grid grid-cols-2 gap-6 max-w-4xl mx-auto mt-10">
-          {testimonials.map((t) => (
-            <div
-              key={t.name}
-              className="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#1B5E20]"
-            >
-              <p className="text-yellow-400">⭐⭐⭐⭐⭐</p>
-              <p className="text-gray-700 italic mt-2 leading-relaxed text-sm">
-                &ldquo;{t.quote}&rdquo;
-              </p>
-              <p className="font-bold text-gray-900 mt-4">{t.name}</p>
-              <p className="text-gray-500 text-sm">{t.address}</p>
-            </div>
-          ))}
+        {/* Desktop: refined 3-column card grid */}
+        <div className="hidden md:block mt-10">
+          <div className="grid grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {testimonials.map((t, i) => (
+              <div
+                key={t.name}
+                className={`bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-6 flex flex-col border border-gray-100 relative overflow-hidden${i === testimonials.length - 1 ? " md:col-start-2" : ""}`}
+              >
+                <span className="absolute top-4 left-4 text-6xl text-[#1B5E20]/10 font-serif leading-none select-none">&ldquo;</span>
+                <div className="flex gap-0.5 mb-3">
+                  {[...Array(5)].map((_, si) => (
+                    <svg key={si} className="w-4 h-4 text-yellow-400 fill-yellow-400" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                  ))}
+                </div>
+                <p className="text-gray-600 text-sm leading-relaxed flex-1 mb-4 relative z-10 italic">&ldquo;{t.quote}&rdquo;</p>
+                <p className="font-bold text-gray-900 text-sm">{t.name}</p>
+                <p className="text-xs text-[#1B5E20] font-medium mt-0.5">{t.address}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
