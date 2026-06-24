@@ -129,6 +129,10 @@ function AgraFAQ() {
 const PROJECT_IMAGES = [
   { src: "/agra-hero.webp", caption: "Azizpur, Uttar Pradesh" },
   { src: "/agra-project-1.webp", caption: "Bamrauli Ahir, Agra" },
+  { src: "/Image 10.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
+  { src: "/Image 11.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
+  { src: "/Image 12.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
+  { src: "/Image 13.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
 ];
 
 function TestimonialsCarousel() {
@@ -172,7 +176,7 @@ function ProjectCarousel() {
               <div className="relative h-[300px] w-full rounded-xl shadow-md overflow-hidden">
                 <Image
                   src={img.src}
-                  alt={img.caption}
+                  alt={img.alt ?? img.caption}
                   fill
                   style={{ objectFit: "cover" }}
                   className="rounded-xl"
@@ -422,7 +426,7 @@ export default function AgraPage() {
               <div className="relative h-[300px] w-full rounded-xl shadow-md overflow-hidden">
                 <Image
                   src={img.src}
-                  alt={img.caption}
+                  alt={img.alt ?? img.caption}
                   fill
                   style={{ objectFit: "cover" }}
                   className="rounded-xl"
