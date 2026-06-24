@@ -15,27 +15,63 @@ const CALL_TEL = "tel:+919274550476";
 const testimonials = [
   {
     name: "Rajendra Singh Chahar",
-    address: "126 Golden City Semri Road Agra",
-    quote:
-      "Our electricity bill dropped from ₹3,148 to just ₹260 after Bushnell Technik installed our solar system. The entire process from site visit to subsidy was handled by their team. Highly recommended.",
+    location: "Agra, Uttar Pradesh",
+    rating: 5,
+    text: "Our electricity bill dropped from ₹3,148 to just ₹260 after Bushnell Technik installed our solar system. The entire process from site visit to subsidy was handled by their team. Highly recommended.",
   },
   {
     name: "Hansa Vati",
-    address: "B-22 Sainik Vihar Devri Road Agra",
-    quote:
-      "Very professional team. They visited our home, explained everything clearly, and completed the installation in just 2 days. The government subsidy was processed without any hassle.",
+    location: "Agra, Uttar Pradesh",
+    rating: 5,
+    text: "Very professional team. They visited our home, explained everything clearly, and completed the installation in just 2 days. The government subsidy was processed without any hassle.",
   },
   {
     name: "Narendra Singh",
-    address: "Narayan Enclave Semri Agra",
-    quote:
-      "I was skeptical at first but Bushnell Technik's team gave me full confidence. Our rooftop solar is working perfectly and we are saving over ₹2,500 every month on electricity.",
+    location: "Agra, Uttar Pradesh",
+    rating: 5,
+    text: "I was skeptical at first but Bushnell Technik's team gave me full confidence. Our rooftop solar is working perfectly and we are saving over ₹2,500 every month on electricity.",
   },
   {
     name: "Manjula Sharma",
-    address: "Plot 63 Golden City Semri Road Agra",
-    quote:
-      "Best decision we made for our home. The subsidy amount was disbursed directly and the system has been running smoothly since installation. Thank you Bushnell Technik.",
+    location: "Agra, Uttar Pradesh",
+    rating: 5,
+    text: "Best decision we made for our home. The subsidy amount was disbursed directly and the system has been running smoothly since installation. Thank you Bushnell Technik.",
+  },
+  {
+    name: "Jyoti Singh",
+    location: "Aligarh, Uttar Pradesh",
+    rating: 5,
+    text: "We were worried about the installation damaging our roof but the team was very careful. System has been running perfectly for months now and our electricity bill has dropped significantly.",
+  },
+  {
+    name: "Promod Kumar",
+    location: "Firozabad, Uttar Pradesh",
+    rating: 5,
+    text: "Excellent service. From the free site visit to the final installation, everything was handled professionally. Our monthly electricity bill has reduced by over 80 percent. Highly recommended.",
+  },
+  {
+    name: "Geeta Devi",
+    location: "Aligarh, Uttar Pradesh",
+    rating: 5,
+    text: "Very happy with the service. The Bushnell Technik team explained everything about the solar system and subsidy in simple language. Installation was quick and our electricity bills have come down drastically.",
+  },
+  {
+    name: "Gulshan Sharma",
+    location: "Aligarh, Uttar Pradesh",
+    rating: 4,
+    text: "Good team, professional work. They handled all the government paperwork for the subsidy and kept us updated throughout. The system is working well and we are saving money every month.",
+  },
+  {
+    name: "Usha",
+    location: "Bulandshahar, Uttar Pradesh",
+    rating: 5,
+    text: "Excellent experience from start to finish. The team was punctual, the installation was neat, and the subsidy was processed without any issues. Would definitely recommend Bushnell Technik to friends and family.",
+  },
+  {
+    name: "Munni",
+    location: "Bulandshahar, Uttar Pradesh",
+    rating: 4,
+    text: "We had many questions before going solar but the Bushnell Technik team answered everything patiently. The installation was done in 2 days and our monthly electricity cost has reduced significantly.",
   },
 ];
 
@@ -137,22 +173,37 @@ const PROJECT_IMAGES = [
 
 function TestimonialsCarousel() {
   const [emblaRef] = useEmblaCarousel(
-    { loop: true },
-    [Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true })]
+    { loop: true, align: "center", containScroll: "trimSnaps" },
+    [Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
 
   return (
-    <div className="overflow-hidden" ref={emblaRef}>
+    <div className="max-w-5xl mx-auto overflow-hidden" ref={emblaRef}>
       <div className="flex">
         {testimonials.map((t) => (
-          <div key={t.name} className="flex-none w-full px-2 pt-1">
-            <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#1B5E20]">
-              <p className="text-yellow-400">⭐⭐⭐⭐⭐</p>
-              <p className="text-gray-700 italic mt-2 leading-relaxed text-sm">
-                &ldquo;{t.quote}&rdquo;
-              </p>
-              <p className="font-bold text-gray-900 mt-4">{t.name}</p>
-              <p className="text-gray-500 text-sm">{t.address}</p>
+          <div key={t.name} className="flex-none w-[85%] md:w-[45%] mx-2">
+            <div className="bg-gray-50 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-6 flex flex-col border border-gray-100 border-t-4 border-t-[#1B5E20] h-full">
+              <div className="flex gap-0.5 mb-3">
+                {[...Array(5)].map((_, si) => (
+                  <svg
+                    key={si}
+                    className={`w-4 h-4 ${si < t.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-300 fill-gray-300"}`}
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              <p className="text-base text-gray-600 leading-relaxed flex-1 italic mb-4">&ldquo;{t.text}&rdquo;</p>
+              <hr className="border-gray-200 mb-4" />
+              <p className="font-bold text-gray-900 text-base">{t.name}</p>
+              <p className="text-xs text-[#1B5E20] font-medium mt-0.5">{t.location}</p>
+              <span className="inline-flex items-center gap-1 mt-2 text-xs text-gray-400 font-medium">
+                <svg className="w-3 h-3 text-[#1B5E20]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                Verified Customer
+              </span>
             </div>
           </div>
         ))}
@@ -449,32 +500,8 @@ export default function AgraPage() {
         <h2 className="text-3xl font-bold text-center text-gray-900">
           Customer Testimonials
         </h2>
-        {/* Mobile: swipe carousel */}
-        <div className="md:hidden max-w-xl mx-auto mt-10">
+        <div className="mt-10">
           <TestimonialsCarousel />
-        </div>
-        {/* Desktop: refined 3-column card grid */}
-        <div className="hidden md:block mt-10">
-          <div className="grid grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {testimonials.map((t, i) => (
-              <div
-                key={t.name}
-                className={`bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-6 flex flex-col border border-gray-100 relative overflow-hidden${i === testimonials.length - 1 ? " md:col-start-2" : ""}`}
-              >
-                <span className="absolute top-4 left-4 text-6xl text-[#1B5E20]/10 font-serif leading-none select-none">&ldquo;</span>
-                <div className="flex gap-0.5 mb-3">
-                  {[...Array(5)].map((_, si) => (
-                    <svg key={si} className="w-4 h-4 text-yellow-400 fill-yellow-400" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-gray-600 text-sm leading-relaxed flex-1 mb-4 relative z-10 italic">&ldquo;{t.quote}&rdquo;</p>
-                <p className="font-bold text-gray-900 text-sm">{t.name}</p>
-                <p className="text-xs text-[#1B5E20] font-medium mt-0.5">{t.address}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
