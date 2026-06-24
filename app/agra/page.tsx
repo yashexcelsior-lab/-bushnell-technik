@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import Link from "next/link";
 import LeadForm from "../components/LeadForm";
@@ -121,6 +122,114 @@ function AgraFAQ() {
         </div>
       </div>
     </section>
+  );
+}
+
+const PROJECT_IMAGES = [
+  { src: "/agra-hero.webp", caption: "Azizpur, Uttar Pradesh" },
+  { src: "/agra-project-1.webp", caption: "Bamrauli Ahir, Agra" },
+];
+
+function TestimonialsCarousel() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    emblaApi.on("select", onSelect);
+    return () => { emblaApi.off("select", onSelect); };
+  }, [emblaApi, onSelect]);
+
+  return (
+    <div>
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex">
+          {testimonials.map((t) => (
+            <div key={t.name} className="flex-none w-full px-2">
+              <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#1B5E20]">
+                <p className="text-yellow-400">⭐⭐⭐⭐⭐</p>
+                <p className="text-gray-700 italic mt-2 leading-relaxed text-sm">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+                <p className="font-bold text-gray-900 mt-4">{t.name}</p>
+                <p className="text-gray-500 text-sm">{t.address}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="flex justify-center gap-2 mt-4">
+        {testimonials.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Go to testimonial ${i + 1}`}
+            onClick={() => emblaApi?.scrollTo(i)}
+            className={`w-2.5 h-2.5 rounded-full transition-colors ${i === selectedIndex ? "bg-[#1B5E20]" : "bg-gray-300"}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProjectCarousel() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    emblaApi.on("select", onSelect);
+    return () => { emblaApi.off("select", onSelect); };
+  }, [emblaApi, onSelect]);
+
+  return (
+    <div>
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex">
+          {PROJECT_IMAGES.map((img) => (
+            <div key={img.caption} className="flex-none w-full px-2">
+              <div className="relative">
+                <div className="relative h-[300px] w-full rounded-xl shadow-md overflow-hidden">
+                  <Image
+                    src={img.src}
+                    alt={img.caption}
+                    fill
+                    style={{ objectFit: "cover" }}
+                    className="rounded-xl"
+                    sizes="100vw"
+                  />
+                </div>
+                <p className="text-center text-gray-600 text-sm mt-3 font-medium">
+                  {img.caption}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="flex justify-center gap-2 mt-4">
+        {PROJECT_IMAGES.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Go to project ${i + 1}`}
+            onClick={() => emblaApi?.scrollTo(i)}
+            className={`w-2.5 h-2.5 rounded-full transition-colors ${i === selectedIndex ? "bg-[#1B5E20]" : "bg-gray-300"}`}
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -345,11 +454,13 @@ export default function AgraPage() {
         <h2 className="text-3xl font-bold text-center text-gray-900">
           Our Work in Agra &amp; Uttar Pradesh
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mt-10">
-          {[
-            { src: "/agra-hero.webp", caption: "Azizpur, Uttar Pradesh" },
-            { src: "/agra-project-1.webp", caption: "Bamrauli Ahir, Agra" },
-          ].map((img) => (
+        {/* Mobile: swipe carousel */}
+        <div className="md:hidden max-w-xl mx-auto mt-10">
+          <ProjectCarousel />
+        </div>
+        {/* Desktop: static grid */}
+        <div className="hidden md:grid grid-cols-2 gap-6 max-w-4xl mx-auto mt-10">
+          {PROJECT_IMAGES.map((img) => (
             <div key={img.caption} className="relative">
               <div className="relative h-[300px] w-full rounded-xl shadow-md overflow-hidden">
                 <Image
@@ -358,7 +469,7 @@ export default function AgraPage() {
                   fill
                   style={{ objectFit: "cover" }}
                   className="rounded-xl"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes="(max-width: 1200px) 50vw, 33vw"
                 />
               </div>
               <p className="text-center text-gray-600 text-sm mt-3 font-medium">
@@ -377,7 +488,12 @@ export default function AgraPage() {
         <h2 className="text-3xl font-bold text-center text-gray-900">
           Customer Testimonials
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mt-10">
+        {/* Mobile: swipe carousel */}
+        <div className="md:hidden max-w-xl mx-auto mt-10">
+          <TestimonialsCarousel />
+        </div>
+        {/* Desktop: static grid */}
+        <div className="hidden md:grid grid-cols-2 gap-6 max-w-4xl mx-auto mt-10">
           {testimonials.map((t) => (
             <div
               key={t.name}
