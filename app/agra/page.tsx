@@ -226,7 +226,7 @@ function TestimonialsCarousel() {
 function ProjectCarousel() {
   const [mounted, setMounted] = useState(false);
   const [emblaRef] = useEmblaCarousel(
-    { loop: true, align: "start", direction: "rtl" },
+    { loop: true, align: "center" },
     [Autoplay({ delay: 2000, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
 
@@ -243,7 +243,7 @@ function ProjectCarousel() {
       <div className="overflow-hidden embla__gallery" ref={emblaRef}>
         <div className="flex">
           {PROJECT_IMAGES.map((img) => (
-            <div key={img.src} className="flex-none w-[90%] md:w-[33%] mx-2">
+            <div key={img.src} className="flex-none w-[90%] md:w-[38%] mx-2">
               <div className="aspect-[4/3] w-full relative rounded-xl overflow-hidden shadow-md">
                 <Image
                   src={img.src}
