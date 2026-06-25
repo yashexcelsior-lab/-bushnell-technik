@@ -172,41 +172,49 @@ const PROJECT_IMAGES = [
 ];
 
 function TestimonialsCarousel() {
-  const [emblaRef] = useEmblaCarousel(
+  const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: "center" },
     [Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
 
+  useEffect(() => {
+    if (emblaApi) {
+      console.log("[TestimonialsCarousel] snap count:", emblaApi.scrollSnapList().length);
+    }
+  }, [emblaApi]);
+
   return (
-    <div className="max-w-5xl mx-auto overflow-hidden" ref={emblaRef}>
-      <div className="flex">
-        {testimonials.map((t) => (
-          <div key={t.name} className="flex-none w-[85%] md:w-[45%] mx-2">
-            <div className="bg-gray-50 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-6 flex flex-col border border-gray-100 border-t-4 border-t-[#1B5E20] h-full">
-              <div className="flex gap-0.5 mb-3">
-                {[...Array(5)].map((_, si) => (
-                  <svg
-                    key={si}
-                    className={`w-4 h-4 ${si < t.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-300 fill-gray-300"}`}
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+    <div className="max-w-5xl mx-auto">
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex">
+          {testimonials.map((t) => (
+            <div key={t.name} className="flex-none w-[85%] md:w-[38%] mx-2">
+              <div className="bg-gray-50 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-6 flex flex-col border border-gray-100 border-t-4 border-t-[#1B5E20] h-full">
+                <div className="flex gap-0.5 mb-3">
+                  {[...Array(5)].map((_, si) => (
+                    <svg
+                      key={si}
+                      className={`w-4 h-4 ${si < t.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-300 fill-gray-300"}`}
+                      viewBox="0 0 20 20"
+                    >
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                  ))}
+                </div>
+                <p className="text-base text-gray-600 leading-relaxed flex-1 italic mb-4">&ldquo;{t.text}&rdquo;</p>
+                <hr className="border-gray-200 mb-4" />
+                <p className="font-bold text-gray-900 text-base">{t.name}</p>
+                <p className="text-xs text-[#1B5E20] font-medium mt-0.5">{t.location}</p>
+                <span className="inline-flex items-center gap-1 mt-2 text-xs text-gray-400 font-medium">
+                  <svg className="w-3 h-3 text-[#1B5E20]" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                ))}
+                  Verified Customer
+                </span>
               </div>
-              <p className="text-base text-gray-600 leading-relaxed flex-1 italic mb-4">&ldquo;{t.text}&rdquo;</p>
-              <hr className="border-gray-200 mb-4" />
-              <p className="font-bold text-gray-900 text-base">{t.name}</p>
-              <p className="text-xs text-[#1B5E20] font-medium mt-0.5">{t.location}</p>
-              <span className="inline-flex items-center gap-1 mt-2 text-xs text-gray-400 font-medium">
-                <svg className="w-3 h-3 text-[#1B5E20]" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-                Verified Customer
-              </span>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );
