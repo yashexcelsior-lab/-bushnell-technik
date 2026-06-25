@@ -175,7 +175,7 @@ function TestimonialsCarousel() {
   const [mounted, setMounted] = useState(false);
   const [emblaRef] = useEmblaCarousel(
     { loop: true, align: "center" },
-    [Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true })]
+    [Autoplay({ delay: 2000, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
 
   useEffect(() => {
@@ -226,8 +226,8 @@ function TestimonialsCarousel() {
 function ProjectCarousel() {
   const [mounted, setMounted] = useState(false);
   const [emblaRef] = useEmblaCarousel(
-    { loop: true, align: "center" },
-    [Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true })]
+    { loop: true, align: "center", direction: "rtl" },
+    [Autoplay({ delay: 2000, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
 
   useEffect(() => {
