@@ -244,7 +244,7 @@ function ProjectCarousel() {
         <div className="flex">
           {PROJECT_IMAGES.map((img) => (
             <div key={img.src} className="flex-none w-[90%] md:w-[38%] mx-2">
-              <div className="aspect-[4/3] w-full relative rounded-xl overflow-hidden shadow-md">
+              <div className="aspect-square w-full relative rounded-xl overflow-hidden shadow-md">
                 <Image
                   src={img.src}
                   alt={img.alt ?? img.caption}
