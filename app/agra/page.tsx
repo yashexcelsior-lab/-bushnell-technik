@@ -172,20 +172,23 @@ const PROJECT_IMAGES = [
 ];
 
 function TestimonialsCarousel() {
-  const [emblaRef, emblaApi] = useEmblaCarousel(
+  const [mounted, setMounted] = useState(false);
+  const [emblaRef] = useEmblaCarousel(
     { loop: true, align: "center" },
     [Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
 
   useEffect(() => {
-    if (emblaApi) {
-      console.log("[TestimonialsCarousel] snap count:", emblaApi.scrollSnapList().length);
-    }
-  }, [emblaApi]);
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return (
+    <div className="max-w-5xl mx-auto h-[300px] bg-gray-50 rounded-2xl animate-pulse" />
+  );
 
   return (
     <div className="max-w-5xl mx-auto">
-      <div className="overflow-hidden" ref={emblaRef}>
+      <div className="overflow-hidden embla__viewport" ref={emblaRef}>
         <div className="flex">
           {testimonials.map((t) => (
             <div key={t.name} className="flex-none w-[85%] md:w-[38%] mx-2">
