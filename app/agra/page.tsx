@@ -224,33 +224,38 @@ function TestimonialsCarousel() {
 }
 
 function ProjectCarousel() {
+  const [mounted, setMounted] = useState(false);
   const [emblaRef] = useEmblaCarousel(
-    { loop: true },
+    { loop: true, align: "center" },
     [Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true })]
   );
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return (
+    <div className="max-w-5xl mx-auto h-[300px] bg-gray-100 rounded-2xl animate-pulse" />
+  );
+
   return (
-    <div className="overflow-hidden" ref={emblaRef}>
-      <div className="flex">
-        {PROJECT_IMAGES.map((img) => (
-          <div key={img.caption} className="flex-none w-full px-2">
-            <div className="relative">
-              <div className="relative h-[300px] w-full rounded-xl shadow-md overflow-hidden">
+    <div className="max-w-5xl mx-auto">
+      <div className="overflow-hidden embla__gallery" ref={emblaRef}>
+        <div className="flex">
+          {PROJECT_IMAGES.map((img) => (
+            <div key={img.src} className="flex-none w-[90%] md:w-[38%] mx-2">
+              <div className="aspect-[4/3] w-full relative rounded-xl overflow-hidden shadow-md">
                 <Image
                   src={img.src}
                   alt={img.alt ?? img.caption}
                   fill
                   style={{ objectFit: "cover" }}
-                  className="rounded-xl"
-                  sizes="100vw"
+                  sizes="(max-width: 768px) 90vw, 38vw"
                 />
               </div>
-              <p className="text-center text-gray-600 text-sm mt-3 font-medium">
-                {img.caption}
-              </p>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -477,33 +482,9 @@ export default function AgraPage() {
         <h2 className="text-3xl font-bold text-center text-gray-900">
           Our Work in Agra &amp; Uttar Pradesh
         </h2>
-        {/* Mobile: swipe carousel */}
-        <div className="md:hidden max-w-xl mx-auto mt-10">
+        <div className="mt-10">
           <ProjectCarousel />
         </div>
-        {/* Desktop: hover-effect 3-column grid */}
-        <div className="hidden md:block mt-10">
-          <div className="grid grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {PROJECT_IMAGES.map((img) => (
-              <div key={img.src} className="relative overflow-hidden rounded-xl shadow-md group cursor-pointer transition-shadow duration-300 hover:shadow-xl">
-                <div className="relative h-[280px] w-full">
-                  <Image
-                    src={img.src}
-                    alt={img.alt ?? img.caption}
-                    fill
-                    style={{ objectFit: "cover" }}
-                    className="transition-transform duration-300 ease-in-out group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                </div>
-                <p className="text-sm text-center text-gray-600 mt-2 pb-3">{img.caption}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-        <p className="text-gray-500 text-sm text-center mt-6">
-          GPS-verified installations across Agra and Uttar Pradesh
-        </p>
       </section>
 
       {/* ── SECTION 8: Testimonials ── */}
