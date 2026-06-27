@@ -357,7 +357,7 @@ export default function AgraPage() {
             Cut Your Electricity Bill.
             <br />
             Every Month.{" "}
-            <span className="text-[#8BC34A]">For 25 Years.</span>
+            <span className="text-[#8BC34A] whitespace-nowrap">For 25 Years.</span>
           </h1>
           <p className="text-lg md:text-xl text-white/90 font-medium mt-4 drop-shadow-md max-w-xl">
             We build it once. You save for 25 years.
