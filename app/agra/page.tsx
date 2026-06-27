@@ -474,7 +474,7 @@ export default function AgraPage() {
           obligation.
         </p>
         <div className="bg-dark rounded-2xl max-w-xl mx-auto mt-10 p-8">
-          <LeadForm source="agra-landing" />
+          <LeadForm source="agra-landing" defaultPincode="282001" />
         </div>
       </section>
 
@@ -677,6 +677,26 @@ export default function AgraPage() {
                   <li key={link.href}>
                     <Link href={link.href} className="text-sm text-white/75 hover:text-white transition-colors">
                       {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Cities */}
+            <div>
+              <h3 className="font-semibold text-white text-sm uppercase tracking-wider mb-3">Cities</h3>
+              <ul className="space-y-2">
+                {[
+                  { label: "Agra Solar", href: "/agra" },
+                  { label: "Aligarh Solar", href: "/aligarh" },
+                  { label: "Firozabad Solar", href: "/firozabad" },
+                  { label: "Hathras Solar", href: "/hathras" },
+                  { label: "Mathura Solar", href: "/mathura" },
+                ].map((city) => (
+                  <li key={city.href}>
+                    <Link href={city.href} className="text-white/70 hover:text-white text-sm transition-colors">
+                      {city.label}
                     </Link>
                   </li>
                 ))}

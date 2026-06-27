@@ -145,9 +145,10 @@ const tabs: { id: Tab; label: string }[] = [
 
 interface LeadFormProps {
   source?: string;
+  defaultPincode?: string;
 }
 
-function LeadFormInner({ source = "home-page" }: LeadFormProps) {
+function LeadFormInner({ source = "home-page", defaultPincode }: LeadFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const utmTerm = searchParams.get('utm_term') || '';
@@ -158,20 +159,20 @@ function LeadFormInner({ source = "home-page" }: LeadFormProps) {
   const [residential, setResidential] = useState<ResidentialData>({
     name: "",
     whatsapp: "",
-    pincode: "",
+    pincode: defaultPincode ?? "282001",
     bill: "",
   });
   const [commercial, setCommercial] = useState<CommercialData>({
     name: "",
     whatsapp: "",
-    pincode: "",
+    pincode: defaultPincode ?? "282001",
     businessType: "",
     bill: "",
   });
   const [ground, setGround] = useState<GroundData>({
     name: "",
     whatsapp: "",
-    pincode: "",
+    pincode: defaultPincode ?? "282001",
     land: "",
     state: "",
   });
@@ -277,7 +278,7 @@ function LeadFormInner({ source = "home-page" }: LeadFormProps) {
                 label="Pin Code"
                 type="text"
                 inputMode="numeric"
-                placeholder="282001"
+                placeholder={defaultPincode ?? "282001"}
                 maxLength={6}
                 value={residential.pincode}
                 onChange={(e) =>
@@ -334,7 +335,7 @@ function LeadFormInner({ source = "home-page" }: LeadFormProps) {
                 label="Pin Code"
                 type="text"
                 inputMode="numeric"
-                placeholder="282001"
+                placeholder={defaultPincode ?? "282001"}
                 maxLength={6}
                 value={commercial.pincode}
                 onChange={(e) =>
@@ -411,7 +412,7 @@ function LeadFormInner({ source = "home-page" }: LeadFormProps) {
                 label="Pin Code"
                 type="text"
                 inputMode="numeric"
-                placeholder="282001"
+                placeholder={defaultPincode ?? "282001"}
                 maxLength={6}
                 value={ground.pincode}
                 onChange={(e) =>
