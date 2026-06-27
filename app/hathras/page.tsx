@@ -323,6 +323,15 @@ export default function HathrasPage() {
           <a
             href="#lead-form"
             className="hidden sm:block bg-[#1B5E20] text-white font-semibold px-4 py-2 rounded-lg text-sm hover:bg-green-900 transition"
+            onClick={() => {
+              if (typeof window !== 'undefined' && (window as any).gtag) {
+                (window as any).gtag('event', 'book_visit_click', {
+                  event_category: 'Lead',
+                  event_label: 'hathras-header',
+                  value: 1
+                });
+              }
+            }}
           >
             Book Free Site Visit →
           </a>
@@ -330,7 +339,7 @@ export default function HathrasPage() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('whatsapp_click', 'hathras-landing')}
+            onClick={() => trackEvent('whatsapp_click', 'hathras-header-whatsapp')}
             className="bg-[#25D366] text-white font-semibold px-4 py-2 rounded-lg text-sm hover:bg-green-500 transition"
           >
             <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="inline mr-2" />WhatsApp
@@ -366,6 +375,15 @@ export default function HathrasPage() {
             <a
               href="#lead-form"
               className="w-44 px-6 py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-white text-[#1B5E20] hover:bg-white/90 transition"
+              onClick={() => {
+                if (typeof window !== 'undefined' && (window as any).gtag) {
+                  (window as any).gtag('event', 'book_visit_click', {
+                    event_category: 'Lead',
+                    event_label: 'hathras-hero',
+                    value: 1
+                  });
+                }
+              }}
             >
               Book Free Site Visit →
             </a>
@@ -373,7 +391,7 @@ export default function HathrasPage() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent('whatsapp_click', 'hathras-landing')}
+              onClick={() => trackEvent('whatsapp_click', 'hathras-hero-whatsapp')}
               className="w-44 px-6 py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 bg-[#25D366] text-white hover:bg-green-500 transition"
             >
               <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="invert" />
@@ -617,7 +635,7 @@ export default function HathrasPage() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('whatsapp_click', 'hathras-landing')}
+            onClick={() => trackEvent('whatsapp_click', 'hathras-cta-whatsapp')}
             className="bg-[#8BC34A] text-gray-900 font-bold px-10 py-4 rounded-lg text-lg hover:bg-lime-500 transition-colors"
           >
             <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="inline mr-2" />WhatsApp Us Now
@@ -759,7 +777,7 @@ export default function HathrasPage() {
             if (typeof window !== 'undefined' && (window as any).gtag) {
               (window as any).gtag('event', 'call_now_click', {
                 event_category: 'Lead',
-                event_label: 'hathras-mobile-sticky',
+                event_label: 'hathras-sticky',
                 value: 1
               });
             }
@@ -772,7 +790,7 @@ export default function HathrasPage() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackEvent('whatsapp_click', 'hathras-landing')}
+          onClick={() => trackEvent('whatsapp_click', 'hathras-sticky-whatsapp')}
           className="w-1/3 py-4 font-bold text-base bg-[#25D366] text-white flex items-center justify-center gap-2"
         >
           <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="invert" />
@@ -785,7 +803,7 @@ export default function HathrasPage() {
             if (typeof window !== 'undefined' && (window as any).gtag) {
               (window as any).gtag('event', 'sticky_site_visit_click', {
                 event_category: 'Lead',
-                event_label: 'hathras-mobile-sticky',
+                event_label: 'hathras-sticky',
                 value: 1
               });
             }
