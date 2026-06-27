@@ -349,14 +349,15 @@ export default function AgraPage() {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         <div className="absolute inset-0 bg-black/55" />
-        <div className="relative z-10 flex flex-col justify-center pl-6 md:pl-20 py-20 max-w-4xl">
+        <div className="relative z-10 flex flex-col justify-center pl-6 md:pl-20 py-20 max-w-2xl">
           <span className="bg-white/20 text-white text-sm px-4 py-1 rounded-full backdrop-blur-sm inline-block mb-4 w-fit">
             🏛️ UPNEDA &amp; PM Surya Ghar Registered
           </span>
-          <h1 className="text-white text-4xl md:text-6xl font-black leading-tight max-w-3xl">
-            Cut Your Electricity Bill. Every Month. For 25 Years.
+          <h1 className="text-white text-4xl md:text-6xl font-black leading-tight tracking-tight drop-shadow-lg">
+            Cut Your Electricity Bill. Every Month.{" "}
+            <span className="text-[#8BC34A]">25 Years.</span>
           </h1>
-          <p className="text-white/85 text-lg md:text-xl mt-4 max-w-xl">
+          <p className="text-lg md:text-xl text-white/90 font-medium mt-4 drop-shadow-md max-w-xl">
             We build it once. You save for 25 years.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
