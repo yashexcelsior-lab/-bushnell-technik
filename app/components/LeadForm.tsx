@@ -152,6 +152,15 @@ function LeadFormInner({ source = "home-page", defaultPincode }: LeadFormProps) 
   const router = useRouter();
   const searchParams = useSearchParams();
   const utmTerm = searchParams.get('utm_term') || '';
+
+  const cityFromSource: Record<string, string> = {
+    "agra-landing": "Agra",
+    "aligarh-landing": "Aligarh",
+    "firozabad-landing": "Firozabad",
+    "hathras-landing": "Hathras",
+    "mathura-landing": "Mathura",
+  };
+  const city = cityFromSource[source] ?? "Unknown";
   const [activeTab, setActiveTab] = useState<Tab>("residential");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -210,6 +219,7 @@ function LeadFormInner({ source = "home-page", defaultPincode }: LeadFormProps) 
       method: "POST",
       body: JSON.stringify({
         ...data,
+        city,
         source,
         utm_keyword: utmTerm,
         leadId: submissionId,
