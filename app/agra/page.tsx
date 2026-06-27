@@ -6,7 +6,7 @@ import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import Link from "next/link";
 import LeadForm from "../components/LeadForm";
-import { MessageCircle, ChevronRight, ShieldCheck, Sun, Zap, IndianRupee, MapPin, Clock, Phone, CalendarCheck } from "lucide-react";
+import { MessageCircle, ChevronRight, ShieldCheck, Sun, Zap, IndianRupee, MapPin, Clock, Phone, CalendarCheck, Home, Building, Factory } from "lucide-react";
 
 const WHATSAPP_URL =
   "https://wa.me/919274550476?text=Hi%2C%20I%20want%20to%20know%20more%20about%20rooftop%20solar%20for%20my%20home.";
@@ -377,6 +377,32 @@ export default function AgraPage() {
               <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} className="invert" />
               WhatsApp Now
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── SECTION 2b: We Install Solar For ── */}
+      <section className="bg-white py-12 px-6">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-10">
+            We Install Solar For
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="flex flex-col items-center text-center p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300">
+              <Home size={36} className="text-[#1B5E20] mb-4" />
+              <p className="font-bold text-gray-900 text-lg mb-2">Homes &amp; Residences</p>
+              <p className="text-gray-500 text-sm leading-relaxed">Save up to 90% on your electricity bill. Get PM Surya Ghar subsidy up to ₹1,08,000 for eligible homes.</p>
+            </div>
+            <div className="flex flex-col items-center text-center p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300">
+              <Building size={36} className="text-[#1B5E20] mb-4" />
+              <p className="font-bold text-gray-900 text-lg mb-2">Housing Societies</p>
+              <p className="text-gray-500 text-sm leading-relaxed">Reduce common area electricity costs and add long-term value to your society.</p>
+            </div>
+            <div className="flex flex-col items-center text-center p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300">
+              <Factory size={36} className="text-[#1B5E20] mb-4" />
+              <p className="font-bold text-gray-900 text-lg mb-2">Commercial &amp; Industrial</p>
+              <p className="text-gray-500 text-sm leading-relaxed">Power your business with clean energy and significantly reduce your operating costs.</p>
+            </div>
           </div>
         </div>
       </section>
