@@ -353,10 +353,11 @@ export default function AgraPage() {
           <span className="bg-white/20 text-white text-sm px-4 py-1 rounded-full backdrop-blur-sm inline-block mb-4 w-fit">
             🏛️ UPNEDA &amp; PM Surya Ghar Registered
           </span>
-          <h1 className="text-white text-4xl md:text-6xl font-black leading-tight tracking-tight drop-shadow-lg">
+          <h1 className="text-white text-3xl md:text-5xl font-black leading-tight tracking-tight drop-shadow-lg">
             Cut Your Electricity Bill.
             <br />
-            Every Month. <span className="text-[#8BC34A]">For 25 Years.</span>
+            Every Month.{" "}
+            <span className="text-[#8BC34A]">For 25 Years.</span>
           </h1>
           <p className="text-lg md:text-xl text-white/90 font-medium mt-4 drop-shadow-md max-w-xl">
             We build it once. You save for 25 years.
