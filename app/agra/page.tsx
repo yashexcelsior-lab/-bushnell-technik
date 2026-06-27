@@ -354,8 +354,9 @@ export default function AgraPage() {
             🏛️ UPNEDA &amp; PM Surya Ghar Registered
           </span>
           <h1 className="text-white text-4xl md:text-6xl font-black leading-tight tracking-tight drop-shadow-lg">
-            Cut Your Electricity Bill. Every Month.{" "}
-            <span className="text-[#8BC34A]">25 Years.</span>
+            Cut Your Electricity Bill.
+            <br />
+            Every Month. <span className="text-[#8BC34A]">For 25 Years.</span>
           </h1>
           <p className="text-lg md:text-xl text-white/90 font-medium mt-4 drop-shadow-md max-w-xl">
             We build it once. You save for 25 years.
