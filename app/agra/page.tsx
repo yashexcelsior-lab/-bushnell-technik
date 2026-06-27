@@ -169,6 +169,11 @@ const PROJECT_IMAGES = [
   { src: "/agra-install-4.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
   { src: "/agra-install-5.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
   { src: "/agra-install-6.webp", caption: "Agra, Uttar Pradesh", alt: "Solar installation in Agra by Bushnell Technik" },
+  { src: "/agra-commercial-1.webp", caption: "Agra, Uttar Pradesh", alt: "Commercial solar installation in Agra by Bushnell Technik" },
+  { src: "/agra-commercial-2.webp", caption: "Agra, Uttar Pradesh", alt: "Commercial solar installation in Agra by Bushnell Technik" },
+  { src: "/agra-commercial-3.webp", caption: "Agra, Uttar Pradesh", alt: "Commercial solar installation in Agra by Bushnell Technik" },
+  { src: "/agra-commercial-4.webp", caption: "Agra, Uttar Pradesh", alt: "Commercial solar installation in Agra by Bushnell Technik" },
+  { src: "/agra-commercial-5.webp", caption: "Agra, Uttar Pradesh", alt: "Commercial solar installation in Agra by Bushnell Technik" },
 ];
 
 function TestimonialsCarousel() {
