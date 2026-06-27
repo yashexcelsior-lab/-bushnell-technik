@@ -5,7 +5,14 @@ const quickLinks = [
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact" },
+];
+
+const cities = [
   { href: "/agra", label: "Agra Solar" },
+  { href: "/aligarh", label: "Aligarh Solar" },
+  { href: "/firozabad", label: "Firozabad Solar" },
+  { href: "/hathras", label: "Hathras Solar" },
+  { href: "/mathura", label: "Mathura Solar" },
 ];
 
 const services = [
@@ -20,7 +27,7 @@ export default function Footer() {
   return (
     <footer className="bg-primary text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand column */}
           <div>
             <p className="font-bold text-xl">Bushnell Technik LLP</p>
@@ -83,6 +90,25 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Cities */}
+          <div>
+            <h3 className="font-semibold text-white text-sm uppercase tracking-wider mb-3">
+              Cities
+            </h3>
+            <ul className="space-y-2">
+              {cities.map((city) => (
+                <li key={city.href}>
+                  <Link
+                    href={city.href}
+                    className="text-white/70 hover:text-white text-sm transition-colors"
+                  >
+                    {city.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Services */}
           <div>
             <h3 className="font-semibold text-sm uppercase tracking-wider mb-4">
@@ -109,26 +135,12 @@ export default function Footer() {
             </h3>
             <address className="not-italic space-y-4 text-sm text-white/75">
               <div>
-                <p className="font-medium text-white mb-0.5">Head Office</p>
-                <p>B-1006 Titanium City Center,</p>
-                <p>Near Sachin Tower, 100ft Road,</p>
-                <p>Satellite, Ahmedabad, Gujarat 380015</p>
-              </div>
-              <div>
-                <p className="font-medium text-white mb-0.5">Branch Office</p>
+                <p className="font-medium text-white mb-0.5">Agra Office</p>
                 <p>1/37A Madhu Nagar,</p>
                 <p>Gwalior Road,</p>
                 <p>Agra 282001</p>
               </div>
               <div className="space-y-1">
-                <p>
-                  <a
-                    href="tel:+919888598855"
-                    className="hover:text-white transition-colors"
-                  >
-                    +91 98885 98855
-                  </a>
-                </p>
                 <p>
                   <a
                     href="tel:+918279680944"
@@ -139,14 +151,6 @@ export default function Footer() {
                 </p>
               </div>
               <div className="space-y-1">
-                <p>
-                  <a
-                    href="mailto:arun@bushnelltechnik.in"
-                    className="hover:text-white transition-colors"
-                  >
-                    arun@bushnelltechnik.in
-                  </a>
-                </p>
                 <p>
                   <a
                     href="mailto:akshat@bushnelltechnik.in"
