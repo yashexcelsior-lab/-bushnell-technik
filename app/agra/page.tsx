@@ -354,11 +354,10 @@ export default function AgraPage() {
             🏛️ UPNEDA &amp; PM Surya Ghar Registered
           </span>
           <h1 className="text-white text-4xl md:text-6xl font-black leading-tight max-w-3xl">
-            Cut Your Electricity Bill by 90% with Rooftop Solar in Agra
+            Cut Your Electricity Bill. Every Month. For 25 Years.
           </h1>
           <p className="text-white/85 text-lg md:text-xl mt-4 max-w-xl">
-            Get up to ₹1,08,000 government subsidy. Free site visit. Installation
-            in 2–3 days. Trusted by 500+ installations across Agra & UP.
+            We build it once. You save for 25 years.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <a
