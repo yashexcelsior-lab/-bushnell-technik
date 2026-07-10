@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 const WHATSAPP_URL =
-  "https://wa.me/919274550476?text=Hi%2C%20I%20want%20to%20know%20more%20about%20rooftop%20solar%20for%20my%20home.";
+  "https://wa.me/919978988559?text=Hi%2C%20I%20want%20to%20know%20more%20about%20rooftop%20solar%20for%20my%20home.";
 
 export default function WhatsAppHeroButton() {
   return (

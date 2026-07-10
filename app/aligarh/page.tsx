@@ -10,8 +10,8 @@ import BillCarousel from "../components/BillCarousel";
 import { MessageCircle, ChevronRight, ShieldCheck, Sun, Zap, IndianRupee, MapPin, Clock, Phone, CalendarCheck, Home, Building, Factory } from "lucide-react";
 
 const WHATSAPP_URL =
-  "https://wa.me/919274550476?text=Hi%2C%20I%20want%20to%20know%20more%20about%20rooftop%20solar%20for%20my%20home.";
-const CALL_TEL = "tel:+919274550476";
+  "https://wa.me/919978988559?text=Hi%2C%20I%20want%20to%20know%20more%20about%20rooftop%20solar%20for%20my%20home.";
+const CALL_TEL = "tel:+919978988559";
 
 const testimonials = [
   {
