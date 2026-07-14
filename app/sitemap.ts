@@ -33,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: 'https://www.bushnellrenewables.com/indore',
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: 'https://www.bushnellrenewables.com/privacy-policy',
       lastModified: new Date(),
       changeFrequency: 'yearly',

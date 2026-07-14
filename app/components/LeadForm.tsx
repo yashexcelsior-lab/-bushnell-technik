@@ -159,6 +159,7 @@ function LeadFormInner({ source = "home-page", defaultPincode }: LeadFormProps) 
     "firozabad-landing": "Firozabad",
     "hathras-landing": "Hathras",
     "mathura-landing": "Mathura",
+    "indore-landing": "Indore",
   };
   const city = cityFromSource[source] ?? "Unknown";
   const [activeTab, setActiveTab] = useState<Tab>("residential");
