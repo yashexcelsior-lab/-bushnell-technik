@@ -680,6 +680,7 @@ export default function MathuraPage() {
                   { label: "Hathras Solar", href: "/hathras" },
                   { label: "Mathura Solar", href: "/mathura" },
                   { label: "Indore Solar", href: "/indore" },
+                  { label: "Dehradun Solar", href: "/dehradun" },
                 ].map((city) => (
                   <li key={city.href}>
                     <Link href={city.href} className="text-white/70 hover:text-white text-sm transition-colors">

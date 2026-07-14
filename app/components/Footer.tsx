@@ -14,6 +14,7 @@ const cities = [
   { href: "/hathras", label: "Hathras Solar" },
   { href: "/mathura", label: "Mathura Solar" },
   { href: "/indore", label: "Indore Solar" },
+  { href: "/dehradun", label: "Dehradun Solar" },
 ];
 
 const services = [
