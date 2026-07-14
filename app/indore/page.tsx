@@ -102,7 +102,7 @@ const steps = [
 const INDORE_FAQS = [
   {
     q: "How much does a rooftop solar system cost in Indore?",
-    a: "A typical 3kW residential system costs between ₹1.8–2.2 lakh before subsidy. After the PM Surya Ghar government subsidy of up to ₹1,08,000, your net cost can be as low as ₹72,000–₹1.1 lakh. Our Indore team provides a detailed, no-obligation quote after the free site visit.",
+    a: "A typical 3kW residential system costs between ₹1.8–2.2 lakh before subsidy. After the PM Surya Ghar government subsidy of up to ₹78,000, your net cost can be as low as ₹72,000–₹1.1 lakh. Our Indore team provides a detailed, no-obligation quote after the free site visit.",
   },
   {
     q: "How long does installation take in Indore?",
@@ -114,7 +114,7 @@ const INDORE_FAQS = [
   },
   {
     q: "What is the PM Surya Ghar subsidy and am I eligible?",
-    a: "PM Surya Ghar Muft Bijli Yojana is a central government scheme providing subsidies up to ₹1,08,000 for residential rooftop solar. You are eligible if you own your home and have a valid electricity connection. Our Indore team handles all the paperwork and subsidy application on your behalf.",
+    a: "PM Surya Ghar Muft Bijli Yojana is a central government scheme providing subsidies up to ₹78,000 for residential rooftop solar. You are eligible if you own your home and have a valid electricity connection. Our Indore team handles all the paperwork and subsidy application on your behalf.",
   },
   {
     q: "How much roof space do I need?",
@@ -411,7 +411,7 @@ export default function IndorePage() {
             <div className="flex flex-col items-center text-center p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300">
               <Home size={36} className="text-[#1B5E20] mb-4" />
               <p className="font-bold text-gray-900 text-lg mb-2">Homes &amp; Residences</p>
-              <p className="text-gray-500 text-sm leading-relaxed">Save up to 90% on your electricity bill. Get PM Surya Ghar subsidy up to ₹1,08,000 for eligible homes.</p>
+              <p className="text-gray-500 text-sm leading-relaxed">Save up to 90% on your electricity bill. Get PM Surya Ghar subsidy up to ₹78,000 for eligible homes.</p>
             </div>
             <div className="flex flex-col items-center text-center p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300">
               <Building size={36} className="text-[#1B5E20] mb-4" />
@@ -434,7 +434,7 @@ export default function IndorePage() {
             { Icon: ShieldCheck, label: "MNRE Registered EPC", sub: "Madhya Pradesh certified" },
             { Icon: Sun, label: "PM Surya Ghar Empanelled", sub: "Central govt. partner" },
             { Icon: Zap, label: "800 kW+ Residential Projects", sub: "GPS-verified installs" },
-            { Icon: IndianRupee, label: "Upto ₹1,08,000 Subsidy", sub: "For eligible homes" },
+            { Icon: IndianRupee, label: "Upto ₹78,000 Subsidy", sub: "For eligible homes" },
           ].map(({ Icon, label, sub }) => (
             <div key={label}>
               <div className="w-12 h-12 rounded-full bg-[#dcfce7] flex items-center justify-center mb-3 mx-auto">
