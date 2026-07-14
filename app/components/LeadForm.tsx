@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 type Tab = "residential" | "commercial" | "ground";
@@ -107,7 +107,7 @@ function PhoneInput({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           required
-          autoComplete="tel"
+          autoComplete="off"
           className="flex-1 bg-white/10 border border-white/20 text-white placeholder-white/35 rounded-r px-3 py-2.5 text-sm focus:outline-none focus:border-accent transition-colors"
         />
       </div>
@@ -148,6 +148,9 @@ interface LeadFormProps {
   defaultPincode?: string;
 }
 
+const SUBMISSION_KEY = 'bushnell_submitted';
+const SUBMISSION_EXPIRY_MS = 24 * 60 * 60 * 1000;
+
 function LeadFormInner({ source = "home-page", defaultPincode }: LeadFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -165,7 +168,9 @@ function LeadFormInner({ source = "home-page", defaultPincode }: LeadFormProps) 
   const city = cityFromSource[source] ?? "Unknown";
   const [activeTab, setActiveTab] = useState<Tab>("residential");
   const [loading, setLoading] = useState(false);
+  const [cooldown, setCooldown] = useState(false);
   const [error, setError] = useState("");
+  const [submittedPhone, setSubmittedPhone] = useState<string | null>(null);
 
   const [residential, setResidential] = useState<ResidentialData>({
     name: "",
@@ -188,10 +193,33 @@ function LeadFormInner({ source = "home-page", defaultPincode }: LeadFormProps) 
     state: "",
   });
 
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(SUBMISSION_KEY);
+      if (raw) {
+        const { phone, ts } = JSON.parse(raw) as { phone: string; ts: number };
+        if (Date.now() - ts < SUBMISSION_EXPIRY_MS) {
+          setSubmittedPhone(phone);
+        } else {
+          localStorage.removeItem(SUBMISSION_KEY);
+        }
+      }
+    } catch { /* ignore corrupt or unavailable storage */ }
+  }, []);
+
+  const currentPhone =
+    activeTab === "residential" ? residential.whatsapp
+    : activeTab === "commercial" ? commercial.whatsapp
+    : ground.whatsapp;
+
+  const isAlreadySubmitted = submittedPhone !== null && currentPhone === submittedPhone && currentPhone !== "";
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (loading) return;
+    if (loading || cooldown || isAlreadySubmitted) return;
     setLoading(true);
+    setCooldown(true);
+    setTimeout(() => setCooldown(false), 5000);
     setError("");
 
     const phone =
@@ -239,7 +267,13 @@ function LeadFormInner({ source = "home-page", defaultPincode }: LeadFormProps) 
       });
     }
 
-    router.push(`/agra/thank-you?source=${encodeURIComponent(source)}`);
+    try {
+      localStorage.setItem(SUBMISSION_KEY, JSON.stringify({ phone, ts: Date.now() }));
+      setSubmittedPhone(phone);
+    } catch { /* ignore private/incognito storage errors */ }
+
+    const thankYouPath = source === 'agra-landing' ? '/agra/thank-you' : '/thank-you';
+    router.push(`${thankYouPath}?source=${encodeURIComponent(source)}`);
   }
 
   return (
@@ -501,12 +535,17 @@ function LeadFormInner({ source = "home-page", defaultPincode }: LeadFormProps) 
           </>
         )}
 
+        {isAlreadySubmitted && (
+          <p className="text-yellow-400 text-xs text-center">
+            You&apos;ve already submitted. Our team will call you shortly.
+          </p>
+        )}
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || cooldown || isAlreadySubmitted}
           className="w-full bg-accent text-dark font-semibold py-3 rounded text-sm hover:bg-accent/90 transition-colors mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {loading ? "Submitting..." : source === "agra-landing" ? "Book My Free Site Visit" : "Send My Request →"}
+          {loading ? "Submitting..." : isAlreadySubmitted ? "Already Submitted" : source === "agra-landing" ? "Book My Free Site Visit" : "Send My Request →"}
         </button>
       </form>
       {source === "agra-landing" && (
